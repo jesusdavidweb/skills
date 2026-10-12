@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "jesusdavidweb/skills",
   "license": "MIT",
-  "skillCount": 48,
+  "skillCount": 49,
   "skills": [
     {
       "name": "agent-plugin-packaging",
@@ -98,6 +98,11 @@
       "name": "docker-dokploy",
       "category": "devops",
       "path": "skills/devops/docker-dokploy/SKILL.md"
+    },
+    {
+      "name": "dokploy-production",
+      "category": "devops",
+      "path": "skills/devops/dokploy-production/SKILL.md"
     },
     {
       "name": "observability-incident-response",
