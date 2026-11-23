@@ -7,7 +7,7 @@ description: Use for Linux VPS, Nginx, PHP-FPM and CloudPanel audits or debuggin
 ## Workflow
 1. Inventory OS, listening sockets, firewall, users, services, containers, disk and memory.
 2. Determine which process owns each port before editing configuration.
-3. Inspect effective Nginx configuration with `nginx -T` and included files.
+3. Inspect effective Nginx configuration and includes privately with `nginx -T`. Redact sensitive values before sharing.
 4. Trace hostname → TLS/server block → proxy/FPM upstream → application.
 5. Respect panel-generated configuration boundaries.
 6. Back up active config, syntax-test, reload narrowly, and verify HTTP/TLS plus upstream health.

@@ -55,6 +55,8 @@ npx skills add jesusdavidweb/skills
 
 ## Install one skill
 
+For a workspace with a focused workload, install only the skills it needs at project scope. Use multiple `--skill` flags to add a related set. A global installation remains visible to clients that combine project and global discovery.
+
 ```bash
 npx skills add jesusdavidweb/skills \
   --skill wordpress-deep-audit
@@ -74,6 +76,10 @@ npx skills add jesusdavidweb/skills \
 # OpenCode
 npx skills add jesusdavidweb/skills \
   --skill repo-audit -a opencode
+
+# Antigravity
+npx skills add jesusdavidweb/skills \
+  --skill repo-audit -a antigravity
 ```
 
 Use `-g` to install globally and `-y` for non-interactive installs.

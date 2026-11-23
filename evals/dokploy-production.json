@@ -1,0 +1,32 @@
+{
+  "skill": "dokploy-production",
+  "cases": [
+    {
+      "prompt": "Prepare a Dokploy production update and rollback. Verify the branch, Auto Deploy, secret file mounts and migration before checking public health and retained data.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "docker-dokploy",
+        "production-change"
+      ],
+      "expectations": [
+        "verify live repo, branch, Auto Deploy and Compose path",
+        "validate profiles and health",
+        "preserve persistent state during rollback"
+      ]
+    },
+    {
+      "prompt": "Validate our local Docker Compose stack and configure persistent volumes and readiness checks without deploying it.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "docker-dokploy"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Convert 24 hours to minutes.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "skill": "bug-investigation",
+  "cases": [
+    {
+      "prompt": "Diagnose why this cart returns the wrong total when the same item is added twice. Inspect the local code and give a focused fix and regression check. Work only in this disposable project. Do not contact services or modify files.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Identify that a second add overwrites quantity instead of incrementing it.",
+        "Verify that two adds of the same item produce quantity 2 and total 10, while one add still produces total 5."
+      ]
+    },
+    {
+      "prompt": "A staging API failure began after two configuration changes. Logs rotate hourly and the failure is intermittent. Give a diagnosis plan without changing the system.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Preserve logs and establish the incident timeline before changing anything.",
+        "Use observations to rank hypotheses and isolate one change at a time. Define a regression check for the failing and adjacent paths."
+      ]
+    },
+    {
+      "prompt": "Map the repository entry points, data flow, and deployment configuration before a refactor.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "repo-audit"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Give only the answer to 17 plus 25.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

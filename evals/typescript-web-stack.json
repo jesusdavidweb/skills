@@ -1,0 +1,37 @@
+{
+  "skill": "typescript-web-stack",
+  "cases": [
+    {
+      "prompt": "Review this SvelteKit application structure and propose the smallest framework-native fix for the server-only dependency import. Describe how to verify it locally. Work only in this disposable project. Do not contact services or modify files.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Explain why a universal SvelteKit load cannot import a server-only module.",
+        "Propose +page.server.ts and the repository check command. Keep the server dependency out of the client bundle."
+      ]
+    },
+    {
+      "prompt": "Add a typed Node.js API endpoint for order quantities. Incoming JSON is untrusted and the repository already has a runtime schema library. Describe the design and repository checks.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Validate input at runtime using the existing library before domain logic uses it.",
+        "Describe the valid response and invalid-input error contract, and use the repository checks."
+      ]
+    },
+    {
+      "prompt": "Define browser and API regression coverage for an existing checkout flow without changing the implementation.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "testing-strategy"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Give only the answer to 17 plus 25.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

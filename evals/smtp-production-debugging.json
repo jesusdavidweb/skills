@@ -1,1 +1,66 @@
-{"skill":"smtp-production-debugging","cases":[{"prompt":"Postfix shows hundreds of connection timeouts but I need to know how many unique messages are actually failing and whether failures cluster by MX.","shouldActivate":true,"alsoConsider":["postfix-billionmail","mail-delivery-observability"],"expectations":["correlate queue IDs","separate retries from messages","classify TCP vs SMTP","use destination controls"]},{"prompt":"Messages to one recipient provider stay deferred for days while Gmail and Outlook deliver normally.","shouldActivate":true,"alsoConsider":["postfix-selective-relay"],"expectations":["group by MX","probe TCP 25 read-only","avoid claiming source-IP blocking without evidence"]},{"prompt":"Our SPF record is invalid and Gmail sends mail to spam.","shouldActivate":false,"alsoConsider":["email-deliverability"],"expectations":["prefer deliverability authentication workflow"]}]}
+{
+  "skill": "smtp-production-debugging",
+  "cases": [
+    {
+      "prompt": "Postfix shows hundreds of connection timeouts but I need to know how many unique messages are actually failing and whether failures cluster by MX.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail",
+        "mail-delivery-observability"
+      ],
+      "expectations": [
+        "correlate queue IDs",
+        "separate retries from messages",
+        "classify TCP vs SMTP",
+        "use destination controls"
+      ]
+    },
+    {
+      "prompt": "Messages to one recipient provider stay deferred for days while Gmail and Outlook deliver normally.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-selective-relay"
+      ],
+      "expectations": [
+        "group by MX",
+        "probe TCP 25 read-only",
+        "avoid claiming source-IP blocking without evidence"
+      ]
+    },
+    {
+      "prompt": "Our SPF record is invalid and Gmail sends mail to spam.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "email-deliverability"
+      ],
+      "expectations": [
+        "prefer deliverability authentication workflow"
+      ]
+    },
+    {
+      "prompt": "Postfix has a live outbound incident: multiple messages are deferred and TCP/25 to one provider times out. Diagnose the failure now.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "use queue IDs and same-source MX controls",
+        "establish failure layer before proposing remediation"
+      ]
+    },
+    {
+      "prompt": "Build a weekly Postfix delivery report from existing logs covering outcomes, retry trends and queue age by MX.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "mail-delivery-observability"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Convert 24 hours to minutes.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

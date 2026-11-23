@@ -8,7 +8,7 @@ description: Use when moving domains, DNS providers, hosting, email DNS, CDNs, r
 2. Identify web, email, verification, DKIM, SPF, DMARC, API and subdomain dependencies separately.
 3. Lower TTL ahead of planned cutover when timing allows.
 4. Prepare and test the new origin/service before changing authoritative traffic.
-5. Change the smallest record set needed and preserve rollback values exactly.
+5. For authoritative nameserver changes, check parent NS/DS records and their TTLs. If signed, coordinate the DS and DNSKEY transition with both providers, including rollback. A stale parent DS can cause validating resolvers to return SERVFAIL. Change the smallest record set needed and preserve rollback values exactly.
 6. Verify DNS from multiple resolvers plus HTTP/TLS, mail authentication and application behavior.
 7. Keep the old service available until propagation and critical-path validation complete.
 ## Guardrails

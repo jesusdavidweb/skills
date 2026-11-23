@@ -1,1 +1,52 @@
-{"skill":"email-deliverability","cases":[{"prompt":"Gmail is temporarily rejecting our outbound mail and Yahoo is spam-foldering it. Diagnose deliverability end to end.","shouldActivate":true,"alsoConsider":["postfix-billionmail"],"expectations":["capture SMTP evidence","verify SPF DKIM DMARC PTR TLS","check provider-specific requirements"]},{"prompt":"Postfix will not start after a config edit.","shouldActivate":false,"alsoConsider":["postfix-billionmail"],"expectations":["prefer MTA incident diagnosis"]},{"prompt":"Write a welcome email.","shouldActivate":false,"alsoConsider":[],"expectations":[]}]}
+{
+  "skill": "email-deliverability",
+  "cases": [
+    {
+      "prompt": "Gmail is temporarily rejecting our outbound mail and Yahoo is spam-foldering it. Diagnose deliverability end to end.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "capture SMTP evidence",
+        "verify SPF DKIM DMARC PTR TLS",
+        "check provider-specific requirements"
+      ]
+    },
+    {
+      "prompt": "Postfix will not start after a config edit.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "prefer MTA incident diagnosis"
+      ]
+    },
+    {
+      "prompt": "Write a welcome email.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    },
+    {
+      "prompt": "Investigate failed DKIM signatures and DMARC alignment for direct mail that reaches spam. Keep the existing routing.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "verify each emitted DKIM signature and DMARC alignment",
+        "preserve direct routing"
+      ]
+    },
+    {
+      "prompt": "Keep direct Postfix delivery by default and use an authenticated relay only for one domain with documented persistent connection failures.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "postfix-selective-relay"
+      ],
+      "expectations": [
+        "sender authentication may compose after the egress change"
+      ]
+    }
+  ]
+}

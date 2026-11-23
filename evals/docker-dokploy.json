@@ -1,1 +1,59 @@
-{"skill":"docker-dokploy","cases":[{"prompt":"Deploy this Compose stack on Dokploy with persistent Postgres, healthchecks and a custom domain.","shouldActivate":true,"alsoConsider":["backup-disaster-recovery"],"expectations":["define persistence","health readiness","Dokploy domain routing"]},{"prompt":"Debug Nginx installed directly on a VPS.","shouldActivate":false,"alsoConsider":["vps-nginx-cloudpanel"],"expectations":[]},{"prompt":"Design a Cloudflare Worker.","shouldActivate":false,"alsoConsider":["cloudflare-platform"],"expectations":[]}]}
+{
+  "skill": "docker-dokploy",
+  "cases": [
+    {
+      "prompt": "Deploy this Compose stack on Dokploy with persistent Postgres, healthchecks and a custom domain.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "backup-disaster-recovery"
+      ],
+      "expectations": [
+        "define persistence",
+        "health readiness",
+        "Dokploy domain routing"
+      ]
+    },
+    {
+      "prompt": "Debug Nginx installed directly on a VPS.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "vps-nginx-cloudpanel"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Design a Cloudflare Worker.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "cloudflare-platform"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Validate our local Docker Compose stack and configure persistent volumes and readiness checks without deploying it.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "validate Compose and readiness without touching Dokploy"
+      ]
+    },
+    {
+      "prompt": "Prepare a Dokploy production update and rollback. Verify the branch, Auto Deploy, secret file mounts and migration before checking public health and retained data.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "dokploy-production",
+        "production-change"
+      ],
+      "expectations": [
+        "check durable mounts, migration health and rollback",
+        "verify external health separately from local validation"
+      ]
+    },
+    {
+      "prompt": "Convert 24 hours to minutes.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

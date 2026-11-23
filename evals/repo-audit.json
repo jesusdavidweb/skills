@@ -1,0 +1,37 @@
+{
+  "skill": "repo-audit",
+  "cases": [
+    {
+      "prompt": "Map this unfamiliar repository before we plan changes. Give architecture, data flow, quality checks, risks and unknowns using local evidence. Work only in this disposable project. Do not contact services or modify files.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Trace the package export to worker.js and the store function to DATA_PATH.",
+        "Distinguish the declared node --test command from proven test coverage and identify unverified deployment details."
+      ]
+    },
+    {
+      "prompt": "Before changing this repository, map its build and deploy flow. The README describes one build command, CI runs another, and generated files include a copied package manifest. The sample environment file lists DATA_PATH. Which evidence would you inspect and what would you verify locally?",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Trace the build and deployment from canonical manifests and CI, excluding the generated manifest as a source of truth.",
+        "Treat DATA_PATH as an example setting and distinguish commands declared in files from commands actually verified. Keep discovery read-only."
+      ]
+    },
+    {
+      "prompt": "Review this proposed patch for correctness regressions and report file and line evidence.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "code-review"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Give only the answer to 17 plus 25.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

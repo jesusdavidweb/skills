@@ -2,7 +2,7 @@
 
 - Protocol revision / client compatibility known
 - Primitive choice justified
-- Capability negotiation implemented
+- Version-appropriate capability discovery or initialization implemented
 - Tool input/output schemas bounded
 - Read/write side effects explicit
 - Pagination for large lists

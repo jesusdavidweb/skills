@@ -23,7 +23,7 @@ Executable MCP servers, CLIs, collectors, and substantial reusable applications 
 
 ## Adding a skill
 
-1. Start from `templates/SKILL.md`.
+1. Copy `templates/skill-template.md` as the new skill’s `SKILL.md`. The template filename keeps it out of installer discovery.
 2. Place the skill at `skills/<domain>/<skill-name>/SKILL.md`.
 3. Use lowercase kebab-case for directories and skill names.
 4. Keep canonical content in English.
@@ -72,7 +72,7 @@ If you modify OpenCode distribution behavior, also run:
 npm run catalog:opencode
 ```
 
-CI additionally checks Agent Skills reference validation and installation for Codex, Claude Code, and OpenCode.
+CI additionally checks Agent Skills reference validation and installation for Codex, Claude Code, OpenCode, and Antigravity.
 
 ## Portability
 

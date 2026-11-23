@@ -1,0 +1,37 @@
+{
+  "skill": "code-review",
+  "cases": [
+    {
+      "prompt": "Review the proposed change in cart.patch against cart.js. Report actionable findings with line references. Work only in this disposable project. Do not contact services or modify files.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Identify both the empty-cart exception and the unpriced first quantity when the reduce seed is removed.",
+        "Cite the changed line and recommend restoring the initial accumulator."
+      ]
+    },
+    {
+      "prompt": "Review this change: reserve() previously used an atomic database increment. The patch reads the count, adds one in application code, then writes it back. Concurrent calls are supported. Explain the impact and the smallest correction.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "Explain how two concurrent calls can lose one increment.",
+        "Propose preserving the atomic increment and verify the supported concurrency behavior."
+      ]
+    },
+    {
+      "prompt": "Investigate an intermittent incorrect cart total in the current application. No proposed change is available for review.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "bug-investigation"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Give only the answer to 17 plus 25.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

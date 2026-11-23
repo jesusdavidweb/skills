@@ -42,13 +42,20 @@ jobs:
         run: git diff --exit-code -- catalog/skills.json
 
       - name: Verify skills CLI discovery
-        run: npx --yes skills@latest add . --list
+        shell: bash
+        run: |
+          set -euo pipefail
+          listing="$(npm run skills:list)"
+          printf '%s\n' "$listing"
+          expected="$(node -p "require('./catalog/skills.json').skills.length")"
+          grep -F "Found $expected skills" <<< "$listing"
+          ! grep -Eq '^[^[:alnum:]]+skill-name([[:space:]]|$)' <<< "$listing"
 
-      - name: Verify installation for Codex, Claude Code and OpenCode
+      - name: Verify installation for Codex, Claude Code, OpenCode and Antigravity
         shell: bash
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           cd "$tmp"
-          npx --yes skills@latest add "$GITHUB_WORKSPACE" --skill repo-audit -a codex -a claude-code -a opencode --copy -y
+          npx --yes skills@latest add "$GITHUB_WORKSPACE" --skill repo-audit -a codex -a claude-code -a opencode -a antigravity --copy -y
           find . -type f -name SKILL.md -print

@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, re
 from collections import Counter, defaultdict
 
-QID = re.compile(r"postfix/[^:]+\[\d+\]: ([A-F0-9]{5,}):")
+QID = re.compile(r"postfix/[^:]+\[\d+\]: ([A-Za-z0-9]{5,}):")
 STATUS = re.compile(r"status=(sent|deferred|bounced)")
 RELAY = re.compile(r"relay=([^\s,]+)")
 

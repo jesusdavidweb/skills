@@ -19,6 +19,7 @@ Each canonical `SKILL.md` uses portable YAML frontmatter with a lowercase kebab-
 | OpenAI Codex | Supported by the open `skills` CLI | `npx skills add ... -a codex` |
 | Claude Code | Supported by the open `skills` CLI | `npx skills add ... -a claude-code` |
 | OpenCode | Native Agent Skills support and `skills` CLI target | `npx skills add ... -a opencode` |
+| Antigravity | Supported by the open `skills` CLI | `npx skills add ... -a antigravity` |
 | MiniMax Code | Agent Skills ecosystem supported; exact client path may evolve | generic `npx skills add ... -g` until a stable MiniMax-specific target is published |
 | Other compatible agents | Usually portable | use the agent target exposed by `npx skills` |
 
@@ -29,7 +30,7 @@ OpenCode natively discovers skills from project/global `.opencode/skills`, `.cla
 ## Portability rules
 
 - `name` must be 1-64 characters, lowercase kebab-case, and match the skill directory.
-- `description` must be present and remain below 1024 characters.
+- `description` must be present and contain at most 1024 characters.
 - Keep frontmatter small and cross-agent by default.
 - Use relative paths inside a skill.
 - Supporting resources belong inside the skill directory.
@@ -40,7 +41,7 @@ OpenCode natively discovers skills from project/global `.opencode/skills`, `.cla
 
 ## Automated validation
 
-CI validates metadata and then asks the open `skills` CLI to discover the repository. It also performs a smoke installation of `repo-audit` for Codex, Claude Code, and OpenCode using `--copy`, avoiding symlink-specific false negatives.
+CI validates metadata and then asks the open `skills` CLI to discover the repository. It also performs a smoke installation of `repo-audit` for Codex, Claude Code, OpenCode, and Antigravity using `--copy`, avoiding symlink-specific false negatives.
 
 Local checks:
 

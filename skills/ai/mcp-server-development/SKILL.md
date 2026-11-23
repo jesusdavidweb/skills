@@ -10,7 +10,7 @@ description: Use when designing, implementing, debugging or packaging Model Cont
 4. Design narrow schemas, validate arguments at runtime, paginate large collections and make write semantics explicit/idempotent.
 5. For HTTP authorization, follow MCP authorization discovery/resource-binding requirements and validate token audience; never pass upstream tokens through blindly.
 6. Treat server/tool/resource content as untrusted and preserve user consent around actions/data access.
-7. Test capability negotiation, malformed requests, auth failure, cancellation, pagination and side-effect retries.
+7. Test discovery and version handling for the target revision, malformed requests, auth failure, cancellation, pagination and side-effect retries.
 ## Conditional references
 - Primitive choice and control model → `references/primitives.md`.
 - Transport/lifecycle → `references/transports.md`.

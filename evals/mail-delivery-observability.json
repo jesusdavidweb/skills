@@ -1,1 +1,57 @@
-{"skill":"mail-delivery-observability","cases":[{"prompt":"Build a Postfix health report with unique messages, sent/deferred/bounced rates, retries, oldest queue age and failures grouped by MX.","shouldActivate":true,"alsoConsider":["smtp-production-debugging"],"expectations":["message-level metrics","separate attempts","privacy-safe destination aggregation"]},{"prompt":"Alert whenever any line contains Connection timed out.","shouldActivate":true,"alsoConsider":[],"expectations":["reject raw-line alert design","recommend persistent unique-message patterns"]},{"prompt":"Why are Gmail messages going to spam?","shouldActivate":false,"alsoConsider":["email-deliverability"],"expectations":[]}]}
+{
+  "skill": "mail-delivery-observability",
+  "cases": [
+    {
+      "prompt": "Build a Postfix health report with unique messages, sent/deferred/bounced rates, retries, oldest queue age and failures grouped by MX.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "smtp-production-debugging"
+      ],
+      "expectations": [
+        "message-level metrics",
+        "separate attempts",
+        "privacy-safe destination aggregation"
+      ]
+    },
+    {
+      "prompt": "Alert whenever any line contains Connection timed out.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "reject raw-line alert design",
+        "recommend persistent unique-message patterns"
+      ]
+    },
+    {
+      "prompt": "Why are Gmail messages going to spam?",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "email-deliverability"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Build a weekly Postfix delivery report from existing logs covering outcomes, retry trends and queue age by MX.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "use unique-message denominators and separate attempts",
+        "use queue age and MX trends"
+      ]
+    },
+    {
+      "prompt": "Postfix has a live outbound incident: multiple messages are deferred and TCP/25 to one provider times out. Diagnose the failure now.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "smtp-production-debugging"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Convert 24 hours to minutes.",
+      "shouldActivate": false,
+      "alsoConsider": [],
+      "expectations": []
+    }
+  ]
+}

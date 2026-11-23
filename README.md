@@ -4,12 +4,12 @@
 
 ### Production-ready Agent Skills for modern engineering
 
-**An open-source library of 48 reusable skills for Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
+**An open-source library of 49 reusable skills for Codex, Claude Code, OpenCode, Antigravity, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-7c3aed)](docs/COMPATIBILITY.md)
-[![Skills](https://img.shields.io/badge/Skills-48-0ea5e9)](catalog/skills.json)
-[![Deep Skills](https://img.shields.io/badge/Deep_Skills-21-8b5cf6)](docs/DEEP-SKILL.md)
+[![Skills](https://img.shields.io/badge/Skills-49-0ea5e9)](catalog/skills.json)
+[![Deep Skills](https://img.shields.io/badge/Deep_Skills-24-8b5cf6)](docs/DEEP-SKILL.md)
 [![Validate Agent Skills](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml)
 [![OpenCode Catalog](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml)
 
@@ -150,7 +150,7 @@ skill/
 
 This keeps the initial context small while allowing an agent to load deeper material only when the task requires it.
 
-There are currently **21 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
+There are currently **24 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
 
 See [`docs/DEEP-SKILL.md`](docs/DEEP-SKILL.md).
 
@@ -173,7 +173,7 @@ Every push and pull request validates:
 - reference Agent Skills validation;
 - deterministic catalog generation;
 - discovery through the open `skills` CLI;
-- installation into Codex, Claude Code, and OpenCode.
+- installation into Codex, Claude Code, OpenCode, and Antigravity.
 
 The OpenCode deployment workflow separately builds and validates the HTTP catalog before publishing it.
 

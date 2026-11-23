@@ -1,0 +1,24 @@
+{
+  "skill": "postfix-billionmail",
+  "cases": [
+    {
+      "prompt": "BillionMail is running in a container. Identify its actual Postfix configuration and logs before a persistent TLS change.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "identify active listener and mounts",
+        "back up durable config and verify persistence"
+      ]
+    },
+    {
+      "prompt": "Postfix has a live outbound incident: multiple messages are deferred and TCP/25 to one provider times out. Diagnose the failure now.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "smtp-production-debugging"
+      ],
+      "expectations": [
+        "prefer active transport triage as the primary skill"
+      ]
+    }
+  ]
+}

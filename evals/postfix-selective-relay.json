@@ -1,1 +1,69 @@
-{"skill":"postfix-selective-relay","cases":[{"prompt":"Keep direct Postfix delivery for normal mail but route two proven-problematic recipient domains through our authenticated SMTP relay.","shouldActivate":true,"alsoConsider":["postfix-billionmail","email-deliverability"],"expectations":["use destination transport maps","preserve direct default","protect credentials","verify routed and direct controls"]},{"prompt":"Every outbound message should use our new relayhost.","shouldActivate":false,"alsoConsider":["postfix-billionmail"],"expectations":["global relay is not selective routing"]},{"prompt":"A recipient returns 550 user unknown; retry it through another provider.","shouldActivate":false,"alsoConsider":["smtp-production-debugging"],"expectations":["do not bypass permanent recipient rejection"]}]}
+{
+  "skill": "postfix-selective-relay",
+  "cases": [
+    {
+      "prompt": "Keep direct Postfix delivery for normal mail but route two proven-problematic recipient domains through our authenticated SMTP relay.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail",
+        "email-deliverability"
+      ],
+      "expectations": [
+        "use destination transport maps",
+        "preserve direct default",
+        "protect credentials",
+        "verify routed and direct controls"
+      ]
+    },
+    {
+      "prompt": "Every outbound message should use our new relayhost.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "global relay is not selective routing"
+      ]
+    },
+    {
+      "prompt": "A recipient returns 550 user unknown; retry it through another provider.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "smtp-production-debugging"
+      ],
+      "expectations": [
+        "do not bypass permanent recipient rejection"
+      ]
+    },
+    {
+      "prompt": "Keep direct Postfix delivery by default and use an authenticated relay only for one domain with documented persistent connection failures.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "preserve default direct transport",
+        "verify mapped and unmapped queue IDs",
+        "verify downstream delivery after acceptance"
+      ]
+    },
+    {
+      "prompt": "Investigate failed DKIM signatures and DMARC alignment for direct mail that reaches spam. Keep the existing routing.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "email-deliverability"
+      ],
+      "expectations": []
+    },
+    {
+      "prompt": "Verify that Postfix still uses direct SMTP for an unmapped control domain after a selective relay change.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "postfix-billionmail"
+      ],
+      "expectations": [
+        "confirm actual direct transport in Postfix logs"
+      ]
+    }
+  ]
+}
