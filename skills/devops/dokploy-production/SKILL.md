@@ -1,6 +1,6 @@
 ---
 name: dokploy-production
-description: Use when preparing, troubleshooting, or verifying a production deployment managed by Dokploy and Docker Compose.
+description: Use when shipping, troubleshooting or verifying a specific Dokploy-managed production deployment (service config, routing, secrets, persistent data, post-deploy checks). Prefer docker-dokploy for general Docker/Compose design.
 ---
 # Dokploy production deployments
 

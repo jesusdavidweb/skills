@@ -1,0 +1,132 @@
+# Skill Presets
+
+<!-- Generated from catalog/presets.json via `npm run presets:docs`. Do not edit manually. -->
+
+Install only the skills you need to keep agent context lean. Keep `core-global` installed globally (`-g`) and install domain presets per project.
+
+## Overview
+
+| Preset | Scope | Skills | Est. frontmatter tokens | Description |
+| --- | --- | --- | --- | --- |
+| `core-global` | `global` | 7 | ~332 | Universal engineering workflows safe to keep installed globally across all repositories. |
+| `wordpress` | `project` | 6 | ~375 | WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations. |
+| `web-app` | `project` | 6 | ~350 | TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases. |
+| `cloudflare` | `project` | 4 | ~223 | Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations. |
+| `infra` | `project` | 7 | ~408 | Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases. |
+| `security` | `project` | 5 | ~327 | Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense. |
+| `email` | `project` | 5 | ~349 | Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability. |
+| `product-seo` | `project` | 6 | ~336 | Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow. |
+| `ai-agents` | `project` | 5 | ~293 | MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring. |
+| `automation-data` | `project` | 3 | ~163 | Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation. |
+
+## Install commands
+
+### `core-global` (Global)
+
+Universal engineering workflows safe to keep installed globally across all repositories.
+
+```bash
+npx skills add jesusdavidweb/skills -g -y --skill repo-audit bug-investigation code-review testing-strategy github-delivery production-change dependency-architecture-review
+```
+
+Skills: `repo-audit`, `bug-investigation`, `code-review`, `testing-strategy`, `github-delivery`, `production-change`, `dependency-architecture-review`
+
+### `wordpress` (Project (run inside the target repository))
+
+WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill wordpress-deep-audit wordpress-incident-debugging wordpress-security-performance woocommerce-engineering bricks-frontend wp-cli-database-ops
+```
+
+Skills: `wordpress-deep-audit`, `wordpress-incident-debugging`, `wordpress-security-performance`, `woocommerce-engineering`, `bricks-frontend`, `wp-cli-database-ops`
+
+### `web-app` (Project (run inside the target repository))
+
+TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill typescript-web-stack web-quality-audit api-webhook-integration cdn-cache-strategy localization-i18n release-engineering
+```
+
+Skills: `typescript-web-stack`, `web-quality-audit`, `api-webhook-integration`, `cdn-cache-strategy`, `localization-i18n`, `release-engineering`
+
+### `cloudflare` (Project (run inside the target repository))
+
+Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill cloudflare-platform cloudflare-access-dns-security cdn-cache-strategy domain-dns-migration
+```
+
+Skills: `cloudflare-platform`, `cloudflare-access-dns-security`, `cdn-cache-strategy`, `domain-dns-migration`
+
+### `infra` (Project (run inside the target repository))
+
+Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill docker-dokploy dokploy-production vps-nginx-cloudpanel observability-incident-response backup-disaster-recovery domain-dns-migration release-engineering
+```
+
+Skills: `docker-dokploy`, `dokploy-production`, `vps-nginx-cloudpanel`, `observability-incident-response`, `backup-disaster-recovery`, `domain-dns-migration`, `release-engineering`
+
+### `security` (Project (run inside the target repository))
+
+Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill web-app-security oauth-oidc-auth-integration payment-flow-security secret-management prompt-injection-defense
+```
+
+Skills: `web-app-security`, `oauth-oidc-auth-integration`, `payment-flow-security`, `secret-management`, `prompt-injection-defense`
+
+### `email` (Project (run inside the target repository))
+
+Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill email-deliverability smtp-production-debugging postfix-billionmail postfix-selective-relay mail-delivery-observability
+```
+
+Skills: `email-deliverability`, `smtp-production-debugging`, `postfix-billionmail`, `postfix-selective-relay`, `mail-delivery-observability`
+
+### `product-seo` (Project (run inside the target repository))
+
+Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill seo-llm-discoverability analytics-measurement product-ux-audit figma-design-system affiliate-content-platform webflow-engineering
+```
+
+Skills: `seo-llm-discoverability`, `analytics-measurement`, `product-ux-audit`, `figma-design-system`, `affiliate-content-platform`, `webflow-engineering`
+
+### `ai-agents` (Project (run inside the target repository))
+
+MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill mcp-server-development agent-plugin-packaging prompt-injection-defense ai-agent-handoff skill-authoring
+```
+
+Skills: `mcp-server-development`, `agent-plugin-packaging`, `prompt-injection-defense`, `ai-agent-handoff`, `skill-authoring`
+
+### `automation-data` (Project (run inside the target repository))
+
+Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation.
+
+```bash
+npx skills add jesusdavidweb/skills -y --skill event-driven-data api-webhook-integration python-automation
+```
+
+Skills: `event-driven-data`, `api-webhook-integration`, `python-automation`
+
+## Helper script
+
+You can also print or run any preset from a local checkout:
+
+```bash
+npm run preset -- --list
+npm run preset -- core-global --global --run
+npm run preset -- wordpress --run
+```

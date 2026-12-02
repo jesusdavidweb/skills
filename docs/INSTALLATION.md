@@ -22,6 +22,35 @@ yarn dlx skills add jesusdavidweb/skills
 
 The examples below use `npx` for brevity. Replace `npx skills` with `pnpm dlx skills`, `bunx skills`, or `yarn dlx skills` while keeping the remaining arguments unchanged.
 
+## Recommended setup (Global vs. Project)
+
+Every installed skill loads its `name` and `description` into your agent's base context on every session. To keep token budgets lean and avoid routing noise:
+
+- **Global (`-g`)**: install only the `core-global` preset (7 universal skills, ~330 tokens).
+- **Project (inside a repo)**: install the 1–2 domain presets that match that repository (`wordpress`, `web-app`, `cloudflare`, `infra`, `security`, `email`, `product-seo`, `ai-agents`, `automation-data`).
+
+Project installs write a `skills-lock.json` file. Commit it to your project repository so teammates can restore the exact skill set with `npx skills install`.
+
+## Install a preset
+
+See [`docs/PRESETS.md`](PRESETS.md) for the full list of presets and copy-paste commands.
+
+```bash
+# Global core skills
+npx skills add jesusdavidweb/skills -g -y --skill repo-audit bug-investigation code-review testing-strategy github-delivery production-change dependency-architecture-review
+
+# Example: WordPress project (run inside the project root)
+npx skills add jesusdavidweb/skills -y --skill wordpress-deep-audit wordpress-incident-debugging wordpress-security-performance woocommerce-engineering bricks-frontend wp-cli-database-ops
+```
+
+From a local checkout of this repository, you can also print or run any preset with:
+
+```bash
+npm run preset -- --list
+npm run preset -- core-global --global --run
+npm run preset -- wordpress --run
+```
+
 ## OpenCode V2: recommended HTTP catalog
 
 The repository publishes a generated OpenCode V2 HTTP catalog at `https://skills.jesusdavid.net/`. Add it once to your global `~/.config/opencode/opencode.jsonc`:
@@ -89,9 +118,10 @@ npx skills add jesusdavidweb/skills \
   --skill repo-audit -g -a codex -y
 ```
 
-## Install all skills
+## Install everything (not recommended)
 
-Install all available skills and let the CLI target supported agents:
+> [!WARNING]
+> Installing all 49 skills globally (`--all -g`) adds ~2,800–3,000 tokens of frontmatter metadata to every agent session and increases routing overlap across unrelated domains. Prefer `core-global` globally plus project-level presets, or use the OpenCode V2 HTTP catalog which downloads skills on demand.
 
 ```bash
 npx skills add jesusdavidweb/skills --all -g
@@ -158,7 +188,7 @@ npx skills add jesusdavidweb/skills \
 MiniMax can consume Agent Skills through the same portable ecosystem. Because MiniMax Code's client-specific installation path is not treated here as a stable public contract, do not invent or hard-code a `.minimax/skills` directory.
 
 ```bash
-npx skills add jesusdavidweb/skills -g
+npx skills add jesusdavidweb/skills -g -y --skill repo-audit bug-investigation code-review testing-strategy github-delivery production-change dependency-architecture-review
 ```
 
 If the current `skills` CLI exposes a MiniMax-specific target, prefer that target.

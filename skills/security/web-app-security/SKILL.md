@@ -1,6 +1,6 @@
 ---
 name: web-app-security
-description: Use for broad web application security audits or implementation reviews covering trust boundaries, authentication, authorization, sessions, CSRF, injection/XSS, SSRF, uploads, APIs, secrets and abuse cases. Use a narrower security skill when the task is only OAuth, payments or secret rotation.
+description: Use for broad web app security audits or reviews covering trust boundaries, authn/authz, sessions, CSRF, injection/XSS, SSRF, uploads, APIs and abuse cases. Prefer narrower security skills for OAuth, payments or secrets.
 ---
 # Web Application Security
 ## Workflow

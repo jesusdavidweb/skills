@@ -2,30 +2,33 @@
   "skill": "dokploy-production",
   "cases": [
     {
-      "prompt": "Prepare a Dokploy production update and rollback. Verify the branch, Auto Deploy, secret file mounts and migration before checking public health and retained data.",
+      "prompt": "Our Dokploy production deployment is failing after pushing to main; check the Dokploy service config, Traefik routing, and post-deploy health.",
       "shouldActivate": true,
-      "alsoConsider": [
-        "docker-dokploy",
-        "production-change"
-      ],
+      "alsoConsider": ["docker-dokploy"],
       "expectations": [
-        "verify live repo, branch, Auto Deploy and Compose path",
-        "validate profiles and health",
-        "preserve persistent state during rollback"
+        "verify Dokploy service configuration and source branch",
+        "preserve persistent data paths and secrets"
       ]
     },
     {
-      "prompt": "Validate our local Docker Compose stack and configure persistent volumes and readiness checks without deploying it.",
+      "prompt": "Verify the live Dokploy production rollout and confirm the public proxy routes to the right container port.",
+      "shouldActivate": true,
+      "alsoConsider": ["docker-dokploy", "production-change"],
+      "expectations": [
+        "verify domain and path routing",
+        "keep internal-only services unexposed"
+      ]
+    },
+    {
+      "prompt": "Design a multi-stage Dockerfile and local docker-compose.yml for a new Node.js service.",
       "shouldActivate": false,
-      "alsoConsider": [
-        "docker-dokploy"
-      ],
+      "alsoConsider": ["docker-dokploy"],
       "expectations": []
     },
     {
-      "prompt": "Convert 24 hours to minutes.",
+      "prompt": "Debug a host-native Nginx and PHP-FPM 502 error on CloudPanel.",
       "shouldActivate": false,
-      "alsoConsider": [],
+      "alsoConsider": ["vps-nginx-cloudpanel"],
       "expectations": []
     }
   ]

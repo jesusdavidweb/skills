@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build / tooling output
+node_modules/
+.dist/
+coverage/
+*.log
+.env
+.env.*
+
+# Local skill installs (canonical source is skills/; never commit client copies)
+.agents/
+.claude/
+.opencode/
+skills-lock.json

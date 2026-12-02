@@ -1,6 +1,6 @@
 ---
 name: wordpress-incident-debugging
-description: Use when a WordPress or WooCommerce site has 5xx errors, fatal errors, blank pages, broken admin/frontend behavior, plugin conflicts, cache regressions, PHP failures, or a production incident requiring root-cause isolation. Prefer wordpress-deep-audit for broad proactive audits.
+description: Use when a WordPress or WooCommerce site has 5xx errors, fatal errors, blank pages, broken behavior, plugin conflicts, cache regressions or PHP failures needing root-cause isolation. Prefer wordpress-deep-audit for proactive audits.
 ---
 # WordPress Incident Debugging
 

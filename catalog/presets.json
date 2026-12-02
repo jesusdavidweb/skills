@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "repository": "jesusdavidweb/skills",
+  "presets": {
+    "core-global": {
+      "scope": "global",
+      "description": "Universal engineering workflows safe to keep installed globally across all repositories.",
+      "skills": [
+        "repo-audit",
+        "bug-investigation",
+        "code-review",
+        "testing-strategy",
+        "github-delivery",
+        "production-change",
+        "dependency-architecture-review"
+      ]
+    },
+    "wordpress": {
+      "scope": "project",
+      "description": "WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations.",
+      "skills": [
+        "wordpress-deep-audit",
+        "wordpress-incident-debugging",
+        "wordpress-security-performance",
+        "woocommerce-engineering",
+        "bricks-frontend",
+        "wp-cli-database-ops"
+      ]
+    },
+    "web-app": {
+      "scope": "project",
+      "description": "TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases.",
+      "skills": [
+        "typescript-web-stack",
+        "web-quality-audit",
+        "api-webhook-integration",
+        "cdn-cache-strategy",
+        "localization-i18n",
+        "release-engineering"
+      ]
+    },
+    "cloudflare": {
+      "scope": "project",
+      "description": "Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations.",
+      "skills": [
+        "cloudflare-platform",
+        "cloudflare-access-dns-security",
+        "cdn-cache-strategy",
+        "domain-dns-migration"
+      ]
+    },
+    "infra": {
+      "scope": "project",
+      "description": "Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases.",
+      "skills": [
+        "docker-dokploy",
+        "dokploy-production",
+        "vps-nginx-cloudpanel",
+        "observability-incident-response",
+        "backup-disaster-recovery",
+        "domain-dns-migration",
+        "release-engineering"
+      ]
+    },
+    "security": {
+      "scope": "project",
+      "description": "Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense.",
+      "skills": [
+        "web-app-security",
+        "oauth-oidc-auth-integration",
+        "payment-flow-security",
+        "secret-management",
+        "prompt-injection-defense"
+      ]
+    },
+    "email": {
+      "scope": "project",
+      "description": "Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability.",
+      "skills": [
+        "email-deliverability",
+        "smtp-production-debugging",
+        "postfix-billionmail",
+        "postfix-selective-relay",
+        "mail-delivery-observability"
+      ]
+    },
+    "product-seo": {
+      "scope": "project",
+      "description": "Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow.",
+      "skills": [
+        "seo-llm-discoverability",
+        "analytics-measurement",
+        "product-ux-audit",
+        "figma-design-system",
+        "affiliate-content-platform",
+        "webflow-engineering"
+      ]
+    },
+    "ai-agents": {
+      "scope": "project",
+      "description": "MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring.",
+      "skills": [
+        "mcp-server-development",
+        "agent-plugin-packaging",
+        "prompt-injection-defense",
+        "ai-agent-handoff",
+        "skill-authoring"
+      ]
+    },
+    "automation-data": {
+      "scope": "project",
+      "description": "Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation.",
+      "skills": [
+        "event-driven-data",
+        "api-webhook-integration",
+        "python-automation"
+      ]
+    }
+  }
+}

@@ -23,15 +23,29 @@ function frontmatterName(source: string): string {
 }
 
 const files = (await walk(SKILLS_ROOT)).sort();
+const presetsRaw = JSON.parse(await readFile(join(ROOT, 'catalog', 'presets.json'), 'utf8')) as {
+  presets: Record<string, { skills: string[] }>;
+};
+const skillPresets = new Map<string, string[]>();
+for (const [presetName, preset] of Object.entries(presetsRaw.presets)) {
+  for (const skillName of preset.skills) {
+    const list = skillPresets.get(skillName) ?? [];
+    list.push(presetName);
+    skillPresets.set(skillName, list);
+  }
+}
+
 const skills = [];
 for (const file of files) {
   const source = await readFile(file, 'utf8');
   const path = relative(ROOT, file).split(sep).join('/');
   const parts = path.split('/');
+  const name = frontmatterName(source) || basename(dirname(file));
   skills.push({
-    name: frontmatterName(source) || basename(dirname(file)),
+    name,
     category: parts[1],
     path,
+    presets: skillPresets.get(name) ?? [],
   });
 }
 

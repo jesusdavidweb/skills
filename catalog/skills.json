@@ -7,247 +7,399 @@
     {
       "name": "agent-plugin-packaging",
       "category": "ai",
-      "path": "skills/ai/agent-plugin-packaging/SKILL.md"
+      "path": "skills/ai/agent-plugin-packaging/SKILL.md",
+      "presets": [
+        "ai-agents"
+      ]
     },
     {
       "name": "mcp-server-development",
       "category": "ai",
-      "path": "skills/ai/mcp-server-development/SKILL.md"
+      "path": "skills/ai/mcp-server-development/SKILL.md",
+      "presets": [
+        "ai-agents"
+      ]
     },
     {
       "name": "prompt-injection-defense",
       "category": "ai",
-      "path": "skills/ai/prompt-injection-defense/SKILL.md"
+      "path": "skills/ai/prompt-injection-defense/SKILL.md",
+      "presets": [
+        "security",
+        "ai-agents"
+      ]
     },
     {
       "name": "event-driven-data",
       "category": "automation",
-      "path": "skills/automation/event-driven-data/SKILL.md"
+      "path": "skills/automation/event-driven-data/SKILL.md",
+      "presets": [
+        "automation-data"
+      ]
     },
     {
       "name": "cloudflare-access-dns-security",
       "category": "cloudflare",
-      "path": "skills/cloudflare/cloudflare-access-dns-security/SKILL.md"
+      "path": "skills/cloudflare/cloudflare-access-dns-security/SKILL.md",
+      "presets": [
+        "cloudflare"
+      ]
     },
     {
       "name": "cloudflare-platform",
       "category": "cloudflare",
-      "path": "skills/cloudflare/cloudflare-platform/SKILL.md"
+      "path": "skills/cloudflare/cloudflare-platform/SKILL.md",
+      "presets": [
+        "cloudflare"
+      ]
     },
     {
       "name": "ai-agent-handoff",
       "category": "core",
-      "path": "skills/core/ai-agent-handoff/SKILL.md"
+      "path": "skills/core/ai-agent-handoff/SKILL.md",
+      "presets": [
+        "ai-agents"
+      ]
     },
     {
       "name": "bug-investigation",
       "category": "core",
-      "path": "skills/core/bug-investigation/SKILL.md"
+      "path": "skills/core/bug-investigation/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "code-review",
       "category": "core",
-      "path": "skills/core/code-review/SKILL.md"
+      "path": "skills/core/code-review/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "github-delivery",
       "category": "core",
-      "path": "skills/core/github-delivery/SKILL.md"
+      "path": "skills/core/github-delivery/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "production-change",
       "category": "core",
-      "path": "skills/core/production-change/SKILL.md"
+      "path": "skills/core/production-change/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "repo-audit",
       "category": "core",
-      "path": "skills/core/repo-audit/SKILL.md"
+      "path": "skills/core/repo-audit/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "dependency-architecture-review",
       "category": "development",
-      "path": "skills/development/dependency-architecture-review/SKILL.md"
+      "path": "skills/development/dependency-architecture-review/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "python-automation",
       "category": "development",
-      "path": "skills/development/python-automation/SKILL.md"
+      "path": "skills/development/python-automation/SKILL.md",
+      "presets": [
+        "automation-data"
+      ]
     },
     {
       "name": "release-engineering",
       "category": "development",
-      "path": "skills/development/release-engineering/SKILL.md"
+      "path": "skills/development/release-engineering/SKILL.md",
+      "presets": [
+        "web-app",
+        "infra"
+      ]
     },
     {
       "name": "testing-strategy",
       "category": "development",
-      "path": "skills/development/testing-strategy/SKILL.md"
+      "path": "skills/development/testing-strategy/SKILL.md",
+      "presets": [
+        "core-global"
+      ]
     },
     {
       "name": "typescript-web-stack",
       "category": "development",
-      "path": "skills/development/typescript-web-stack/SKILL.md"
+      "path": "skills/development/typescript-web-stack/SKILL.md",
+      "presets": [
+        "web-app"
+      ]
     },
     {
       "name": "backup-disaster-recovery",
       "category": "devops",
-      "path": "skills/devops/backup-disaster-recovery/SKILL.md"
+      "path": "skills/devops/backup-disaster-recovery/SKILL.md",
+      "presets": [
+        "infra"
+      ]
     },
     {
       "name": "docker-dokploy",
       "category": "devops",
-      "path": "skills/devops/docker-dokploy/SKILL.md"
+      "path": "skills/devops/docker-dokploy/SKILL.md",
+      "presets": [
+        "infra"
+      ]
     },
     {
       "name": "dokploy-production",
       "category": "devops",
-      "path": "skills/devops/dokploy-production/SKILL.md"
+      "path": "skills/devops/dokploy-production/SKILL.md",
+      "presets": [
+        "infra"
+      ]
     },
     {
       "name": "observability-incident-response",
       "category": "devops",
-      "path": "skills/devops/observability-incident-response/SKILL.md"
+      "path": "skills/devops/observability-incident-response/SKILL.md",
+      "presets": [
+        "infra"
+      ]
     },
     {
       "name": "vps-nginx-cloudpanel",
       "category": "devops",
-      "path": "skills/devops/vps-nginx-cloudpanel/SKILL.md"
+      "path": "skills/devops/vps-nginx-cloudpanel/SKILL.md",
+      "presets": [
+        "infra"
+      ]
     },
     {
       "name": "email-deliverability",
       "category": "email",
-      "path": "skills/email/email-deliverability/SKILL.md"
+      "path": "skills/email/email-deliverability/SKILL.md",
+      "presets": [
+        "email"
+      ]
     },
     {
       "name": "mail-delivery-observability",
       "category": "email",
-      "path": "skills/email/mail-delivery-observability/SKILL.md"
+      "path": "skills/email/mail-delivery-observability/SKILL.md",
+      "presets": [
+        "email"
+      ]
     },
     {
       "name": "postfix-billionmail",
       "category": "email",
-      "path": "skills/email/postfix-billionmail/SKILL.md"
+      "path": "skills/email/postfix-billionmail/SKILL.md",
+      "presets": [
+        "email"
+      ]
     },
     {
       "name": "postfix-selective-relay",
       "category": "email",
-      "path": "skills/email/postfix-selective-relay/SKILL.md"
+      "path": "skills/email/postfix-selective-relay/SKILL.md",
+      "presets": [
+        "email"
+      ]
     },
     {
       "name": "smtp-production-debugging",
       "category": "email",
-      "path": "skills/email/smtp-production-debugging/SKILL.md"
+      "path": "skills/email/smtp-production-debugging/SKILL.md",
+      "presets": [
+        "email"
+      ]
     },
     {
       "name": "affiliate-content-platform",
       "category": "marketing",
-      "path": "skills/marketing/affiliate-content-platform/SKILL.md"
+      "path": "skills/marketing/affiliate-content-platform/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "analytics-measurement",
       "category": "marketing",
-      "path": "skills/marketing/analytics-measurement/SKILL.md"
+      "path": "skills/marketing/analytics-measurement/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "skill-authoring",
       "category": "meta",
-      "path": "skills/meta/skill-authoring/SKILL.md"
+      "path": "skills/meta/skill-authoring/SKILL.md",
+      "presets": [
+        "ai-agents"
+      ]
     },
     {
       "name": "domain-dns-migration",
       "category": "operations",
-      "path": "skills/operations/domain-dns-migration/SKILL.md"
+      "path": "skills/operations/domain-dns-migration/SKILL.md",
+      "presets": [
+        "cloudflare",
+        "infra"
+      ]
     },
     {
       "name": "figma-design-system",
       "category": "product-design",
-      "path": "skills/product-design/figma-design-system/SKILL.md"
+      "path": "skills/product-design/figma-design-system/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "product-ux-audit",
       "category": "product-design",
-      "path": "skills/product-design/product-ux-audit/SKILL.md"
+      "path": "skills/product-design/product-ux-audit/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "oauth-oidc-auth-integration",
       "category": "security",
-      "path": "skills/security/oauth-oidc-auth-integration/SKILL.md"
+      "path": "skills/security/oauth-oidc-auth-integration/SKILL.md",
+      "presets": [
+        "security"
+      ]
     },
     {
       "name": "payment-flow-security",
       "category": "security",
-      "path": "skills/security/payment-flow-security/SKILL.md"
+      "path": "skills/security/payment-flow-security/SKILL.md",
+      "presets": [
+        "security"
+      ]
     },
     {
       "name": "secret-management",
       "category": "security",
-      "path": "skills/security/secret-management/SKILL.md"
+      "path": "skills/security/secret-management/SKILL.md",
+      "presets": [
+        "security"
+      ]
     },
     {
       "name": "web-app-security",
       "category": "security",
-      "path": "skills/security/web-app-security/SKILL.md"
+      "path": "skills/security/web-app-security/SKILL.md",
+      "presets": [
+        "security"
+      ]
     },
     {
       "name": "api-webhook-integration",
       "category": "web",
-      "path": "skills/web/api-webhook-integration/SKILL.md"
+      "path": "skills/web/api-webhook-integration/SKILL.md",
+      "presets": [
+        "web-app",
+        "automation-data"
+      ]
     },
     {
       "name": "cdn-cache-strategy",
       "category": "web",
-      "path": "skills/web/cdn-cache-strategy/SKILL.md"
+      "path": "skills/web/cdn-cache-strategy/SKILL.md",
+      "presets": [
+        "web-app",
+        "cloudflare"
+      ]
     },
     {
       "name": "localization-i18n",
       "category": "web",
-      "path": "skills/web/localization-i18n/SKILL.md"
+      "path": "skills/web/localization-i18n/SKILL.md",
+      "presets": [
+        "web-app"
+      ]
     },
     {
       "name": "seo-llm-discoverability",
       "category": "web",
-      "path": "skills/web/seo-llm-discoverability/SKILL.md"
+      "path": "skills/web/seo-llm-discoverability/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "web-quality-audit",
       "category": "web",
-      "path": "skills/web/web-quality-audit/SKILL.md"
+      "path": "skills/web/web-quality-audit/SKILL.md",
+      "presets": [
+        "web-app"
+      ]
     },
     {
       "name": "webflow-engineering",
       "category": "web",
-      "path": "skills/web/webflow-engineering/SKILL.md"
+      "path": "skills/web/webflow-engineering/SKILL.md",
+      "presets": [
+        "product-seo"
+      ]
     },
     {
       "name": "bricks-frontend",
       "category": "wordpress",
-      "path": "skills/wordpress/bricks-frontend/SKILL.md"
+      "path": "skills/wordpress/bricks-frontend/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     },
     {
       "name": "woocommerce-engineering",
       "category": "wordpress",
-      "path": "skills/wordpress/woocommerce-engineering/SKILL.md"
+      "path": "skills/wordpress/woocommerce-engineering/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     },
     {
       "name": "wordpress-deep-audit",
       "category": "wordpress",
-      "path": "skills/wordpress/wordpress-deep-audit/SKILL.md"
+      "path": "skills/wordpress/wordpress-deep-audit/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     },
     {
       "name": "wordpress-incident-debugging",
       "category": "wordpress",
-      "path": "skills/wordpress/wordpress-incident-debugging/SKILL.md"
+      "path": "skills/wordpress/wordpress-incident-debugging/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     },
     {
       "name": "wordpress-security-performance",
       "category": "wordpress",
-      "path": "skills/wordpress/wordpress-security-performance/SKILL.md"
+      "path": "skills/wordpress/wordpress-security-performance/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     },
     {
       "name": "wp-cli-database-ops",
       "category": "wordpress",
-      "path": "skills/wordpress/wp-cli-database-ops/SKILL.md"
+      "path": "skills/wordpress/wp-cli-database-ops/SKILL.md",
+      "presets": [
+        "wordpress"
+      ]
     }
   ]
 }

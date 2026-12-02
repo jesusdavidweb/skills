@@ -1,6 +1,6 @@
 ---
 name: docker-dokploy
-description: Use for Docker/Compose and Dokploy production deployments, persistence, networks, secrets, health checks, domains/Traefik, build/runtime configuration, deployment failures and safe container updates.
+description: Use for Docker/Compose and Dokploy architecture, persistence, networks, secrets, health checks, Traefik routing, build/runtime config and safe container updates. Prefer dokploy-production for a specific live Dokploy rollout.
 ---
 # Docker and Dokploy
 

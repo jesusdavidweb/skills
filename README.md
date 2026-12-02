@@ -4,7 +4,7 @@
 
 ### Production-ready Agent Skills for modern engineering
 
-**An open-source library of 49 reusable skills for Codex, Claude Code, OpenCode, Antigravity, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
+**An open-source library of 49 reusable skills for Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-7c3aed)](docs/COMPATIBILITY.md)
@@ -13,7 +13,7 @@
 [![Validate Agent Skills](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml)
 [![OpenCode Catalog](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml)
 
-[Quick start](#quick-start) · [Updating](#updating) · [OpenCode](#opencode-auto-updating-catalog) · [What is included?](#what-is-included) · [Contributing](CONTRIBUTING.md) · [Compatibility](docs/COMPATIBILITY.md)
+[Quick start](#quick-start) · [Recommended setup](#recommended-setup-global-vs-project) · [Presets](docs/PRESETS.md) · [Updating](#updating) · [OpenCode](#opencode-auto-updating-catalog) · [What is included?](#what-is-included) · [Contributing](CONTRIBUTING.md) · [Compatibility](docs/COMPATIBILITY.md)
 
 </div>
 
@@ -58,11 +58,14 @@ Common operations use the same `skills` CLI arguments regardless of runner:
 # See every available skill
 npx skills add jesusdavidweb/skills --list
 
-# Install a specific skill
-npx skills add jesusdavidweb/skills --skill wordpress-deep-audit
+# Recommended: install only the 7 universal core skills globally
+npx skills add jesusdavidweb/skills -g -y --skill repo-audit bug-investigation code-review testing-strategy github-delivery production-change dependency-architecture-review
 
-# Install globally across supported/detected agents
-npx skills add jesusdavidweb/skills --all -g
+# Install a domain preset into the current project (e.g. WordPress)
+npx skills add jesusdavidweb/skills -y --skill wordpress-deep-audit wordpress-incident-debugging wordpress-security-performance woocommerce-engineering bricks-frontend wp-cli-database-ops
+
+# Install a single skill
+npx skills add jesusdavidweb/skills --skill wordpress-deep-audit
 
 # Target a specific coding agent
 npx skills add jesusdavidweb/skills --skill repo-audit -a codex
@@ -71,6 +74,17 @@ npx skills add jesusdavidweb/skills --skill repo-audit -a opencode
 ```
 
 The open `skills` CLI supports the shared Agent Skills ecosystem and many coding agents. See [`docs/INSTALLATION.md`](docs/INSTALLATION.md) for npm, pnpm, Bun and Yarn commands, global installation, updates, copy fallback, and client-specific notes.
+
+## Recommended setup (Global vs. Project)
+
+Every installed skill's `name` and `description` are loaded into your agent's base context on every session. Installing all 49 skills globally (`--all -g`) adds ~2,800–3,000 tokens of metadata to every prompt and increases routing noise across unrelated domains.
+
+| Scope | What to install | Why |
+| --- | --- | --- |
+| **Global (`-g`)** | `core-global` (7 universal skills, ~330 tokens) | Safe across every repo: `repo-audit`, `bug-investigation`, `code-review`, `testing-strategy`, `github-delivery`, `production-change`, `dependency-architecture-review`. |
+| **Project (repo root)** | 1–2 domain presets matching the repo | Keeps domain skills (`wordpress`, `cloudflare`, `infra`, `security`, `email`, etc.) scoped to the repositories that actually use them. |
+
+Project installs write a `skills-lock.json` file; commit it so teammates can restore the exact project skills with `npx skills install`. See [`docs/PRESETS.md`](docs/PRESETS.md) for all 10 presets and copy-paste commands.
 
 ## Updating
 
@@ -150,7 +164,7 @@ skill/
 
 This keeps the initial context small while allowing an agent to load deeper material only when the task requires it.
 
-There are currently **24 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
+There are currently **21 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
 
 See [`docs/DEEP-SKILL.md`](docs/DEEP-SKILL.md).
 
@@ -173,7 +187,7 @@ Every push and pull request validates:
 - reference Agent Skills validation;
 - deterministic catalog generation;
 - discovery through the open `skills` CLI;
-- installation into Codex, Claude Code, OpenCode, and Antigravity.
+- installation into Codex, Claude Code, and OpenCode.
 
 The OpenCode deployment workflow separately builds and validates the HTTP catalog before publishing it.
 
@@ -191,10 +205,10 @@ Please follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Security-sensitive rep
 skills/
 ├── skills/                  # canonical Agent Skills
 ├── evals/                   # activation and boundary fixtures
-├── catalog/                 # machine-readable canonical inventory
-├── scripts/                 # repository validation and catalog generation
+├── catalog/                 # machine-readable canonical inventory & presets
+├── scripts/                 # repository validation, presets, and catalog generation
 ├── templates/               # starting point for new skills
-├── docs/                    # installation, compatibility and deep-skill docs
+├── docs/                    # installation, presets, compatibility and deep-skill docs
 └── .github/                 # CI, deployment, issue and PR templates
 ```
 

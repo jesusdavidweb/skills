@@ -1,6 +1,6 @@
 ---
 name: wordpress-deep-audit
-description: Use for broad evidence-based audits of WordPress or WooCommerce installations covering runtime, database, scheduled work, plugins/themes, PHP/web server, caching, security exposure, logs, filesystem and operational health. Prefer focused incident skills for one known failure.
+description: Use for broad evidence-based audits of WordPress or WooCommerce sites covering runtime, database, cron, plugins/themes, PHP/web server, caching, security and logs. Prefer focused incident skills for a known failure.
 ---
 # WordPress Deep Audit
 ## Workflow

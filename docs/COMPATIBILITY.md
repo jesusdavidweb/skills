@@ -48,6 +48,7 @@ Local checks:
 ```bash
 npm run validate
 npm run catalog
+npm run presets:docs
 npx skills add . --list
 ```
 

@@ -5,11 +5,13 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const SKILLS_DIR = path.join(ROOT, 'skills');
 const OUT_DIR = path.join(ROOT, '.dist', 'opencode');
+const JUNK_FILE_RE = /^(\.DS_Store|\._.*|Thumbs\.db|desktop\.ini)$/;
 
 async function walk(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
   const files: string[] = [];
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (JUNK_FILE_RE.test(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...await walk(full));
     else if (entry.isFile()) files.push(full);

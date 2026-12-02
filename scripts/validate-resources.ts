@@ -5,10 +5,12 @@ const root = process.cwd();
 const skillsRoot = join(root, 'skills');
 const problems: string[] = [];
 const referenced = new Set<string>();
+const JUNK_FILE_RE = /^(\.DS_Store|\._.*|Thumbs\.db|desktop\.ini)$/;
 
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (JUNK_FILE_RE.test(entry.name)) continue;
     const p = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...await walk(p));
     else out.push(p);

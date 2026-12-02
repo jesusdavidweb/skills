@@ -1,6 +1,6 @@
 ---
 name: cloudflare-platform
-description: Use for architecture, deployment, debugging or optimization on Cloudflare Workers and developer-platform primitives including D1, KV, R2, Queues, Durable Objects, Workflows, Hyperdrive and bindings. Prefer cloudflare-access-dns-security for DNS/Zero Trust policy issues.
+description: Use for Cloudflare Workers and platform primitives (D1, KV, R2, Queues, Durable Objects, Workflows, Hyperdrive, bindings). Prefer cloudflare-access-dns-security for DNS or Zero Trust policy issues.
 ---
 # Cloudflare Platform
 ## Workflow

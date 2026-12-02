@@ -5,12 +5,15 @@
   "version": "1.2.0",
   "description": "Portable Agent Skills for AI-assisted engineering",
   "scripts": {
-    "validate": "node --experimental-strip-types scripts/validate-skills.ts && npm run validate:resources && npm run validate:evals && npm run validate:privacy",
+    "validate": "node --experimental-strip-types scripts/validate-skills.ts && npm run validate:resources && npm run validate:evals && npm run validate:privacy && npm run validate:presets",
     "validate:resources": "node --experimental-strip-types scripts/validate-resources.ts",
     "validate:evals": "node --experimental-strip-types scripts/validate-evals.ts",
     "validate:privacy": "node --experimental-strip-types scripts/audit-privacy.ts",
+    "validate:presets": "node --experimental-strip-types scripts/validate-presets.ts",
     "catalog": "node --experimental-strip-types scripts/generate-catalog.ts",
     "catalog:opencode": "node --experimental-strip-types scripts/generate-opencode-catalog.ts",
+    "presets:docs": "node --experimental-strip-types scripts/generate-presets-docs.ts",
+    "preset": "node --experimental-strip-types scripts/install-preset.ts",
     "skills:list": "npx --yes skills@latest add . --list"
   },
   "engines": { "node": ">=22" }

@@ -52,6 +52,7 @@ for (const file of files) {
   if (name && !NAME_RE.test(name)) errors.push(`${path}: invalid name '${name}'`);
   if (name && name.length > 64) errors.push(`${path}: name exceeds 64 characters`);
   if (description && description.length > 1024) errors.push(`${path}: description exceeds 1024 characters`);
+  if (description && description.length > 280) warnings.push(`${path}: description is ${description.length} chars (>280); consider trimming to reduce context overhead`);
   if (name && name !== directoryName) errors.push(`${path}: name '${name}' must match directory '${directoryName}'`);
   if (name && names.has(name)) errors.push(`${path}: duplicate skill name '${name}' also used by ${names.get(name)}`);
   if (name) names.set(name, path);
