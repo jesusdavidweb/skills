@@ -4,8 +4,14 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const SKILLS_DIR = path.join(ROOT, 'skills');
+const PRESETS_PATH = path.join(ROOT, 'catalog', 'presets.json');
 const OUT_DIR = path.join(ROOT, '.dist', 'opencode');
 const JUNK_FILE_RE = /^(\.DS_Store|\._.*|Thumbs\.db|desktop\.ini)$/;
+
+type CatalogEntry = { name: string; version: string; files: string[] };
+type PresetsFile = {
+  presets: Record<string, { scope: string; description: string; skills: string[] }>;
+};
 
 async function walk(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -67,4 +73,31 @@ for (const skillDir of await findSkills()) {
 }
 
 await writeFile(path.join(OUT_DIR, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
-console.log(`Generated OpenCode HTTP catalog with ${index.skills.length} skills at .dist/opencode`);
+
+// Generate per-preset OpenCode V2 sub-catalogs so users can subscribe to scoped feeds
+const entryByName = new Map<string, CatalogEntry>(index.skills.map((s) => [s.name, s]));
+const presetsData = JSON.parse(await readFile(PRESETS_PATH, 'utf8')) as PresetsFile;
+let presetCount = 0;
+
+for (const [presetName, preset] of Object.entries(presetsData.presets)) {
+  const presetDir = path.join(OUT_DIR, 'presets', presetName);
+  await mkdir(presetDir, { recursive: true });
+  const presetSkills: CatalogEntry[] = [];
+
+  for (const skillName of preset.skills) {
+    const entry = entryByName.get(skillName);
+    if (!entry) {
+      throw new Error(`Preset '${presetName}' references unknown skill '${skillName}'`);
+    }
+    await cp(path.join(OUT_DIR, skillName), path.join(presetDir, skillName), { recursive: true });
+    presetSkills.push(entry);
+  }
+
+  await writeFile(
+    path.join(presetDir, 'index.json'),
+    `${JSON.stringify({ skills: presetSkills }, null, 2)}\n`,
+  );
+  presetCount++;
+}
+
+console.log(`Generated OpenCode HTTP catalog with ${index.skills.length} skills and ${presetCount} preset sub-catalogs at .dist/opencode`);

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'skills/**'
+      - 'catalog/presets.json'
       - 'scripts/generate-opencode-catalog.ts'
       - 'package.json'
       - '.github/workflows/deploy-opencode-catalog.yml'
@@ -45,6 +46,7 @@ jobs:
             name="$(basename "$(dirname "$skill")")"
             test -f ".dist/opencode/$name/$name.md"
           done < <(find skills -name SKILL.md -type f | sort)
+          node -e "const fs=require('fs'), p=require('./catalog/presets.json'); for (const [k,v] of Object.entries(p.presets)) { const idx=JSON.parse(fs.readFileSync('.dist/opencode/presets/'+k+'/index.json','utf8')); if (idx.skills.length !== v.skills.length) { console.error('Mismatch for preset', k); process.exit(1); } } console.log('Validated preset sub-catalogs:', Object.keys(p.presets).length);"
 
       - uses: actions/configure-pages@v5
 

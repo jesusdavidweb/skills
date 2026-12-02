@@ -4,6 +4,8 @@ import { basename, dirname, join, relative, sep } from 'node:path';
 const ROOT = process.cwd();
 const SKILLS_ROOT = join(ROOT, 'skills');
 const NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_BODY_LINES = Number(process.env.SKILL_MAX_BODY_LINES ?? 250);
+const MAX_BODY_TOKENS = Number(process.env.SKILL_MAX_BODY_TOKENS ?? 2000);
 
 async function walk(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -59,6 +61,16 @@ for (const file of files) {
 
   if (fm.license && fm.license !== 'MIT') warnings.push(`${path}: repository license is MIT but frontmatter license is '${fm.license}'`);
   if (!source.includes('\n## Workflow')) warnings.push(`${path}: no explicit Workflow section`);
+
+  const fmEnd = source.indexOf('\n---\n', 4);
+  if (fmEnd >= 0) {
+    const body = source.slice(fmEnd + 5);
+    const bodyLines = body.split('\n').length;
+    const bodyTokens = Math.ceil(body.length / 4);
+    if (bodyLines > MAX_BODY_LINES || bodyTokens > MAX_BODY_TOKENS) {
+      warnings.push(`${path}: body is ${bodyLines} lines (~${bodyTokens} tokens), exceeding lean threshold (${MAX_BODY_LINES} lines / ${MAX_BODY_TOKENS} tokens); consider moving detail to references/`);
+    }
+  }
 }
 
 console.log(`Validated ${files.length} Agent Skills.`);

@@ -14,7 +14,7 @@ type PresetsFile = {
   presets: Record<string, Preset>;
 };
 
-const PRESETS_PATH = join(process.cwd(), 'catalog', 'presets.json');
+const PRESETS_PATH = join(import.meta.dirname, '..', 'catalog', 'presets.json');
 const SAFE_AGENT_RE = /^[a-z0-9-]+$/;
 
 function usage(): void {

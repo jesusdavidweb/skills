@@ -4,7 +4,7 @@
 
 ### Production-ready Agent Skills for modern engineering
 
-**An open-source library of 49 reusable skills for Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
+**An open-source library of 49 reusable skills for Antigravity, Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-7c3aed)](docs/COMPATIBILITY.md)
@@ -64,10 +64,16 @@ npx skills add jesusdavidweb/skills -g -y --skill repo-audit bug-investigation c
 # Install a domain preset into the current project (e.g. WordPress)
 npx skills add jesusdavidweb/skills -y --skill wordpress-deep-audit wordpress-incident-debugging wordpress-security-performance woocommerce-engineering bricks-frontend wp-cli-database-ops
 
+# Or use the zero-clone preset runner (Node >= 22)
+npx --yes github:jesusdavidweb/skills --list
+npx --yes github:jesusdavidweb/skills core-global --global --run
+npx --yes github:jesusdavidweb/skills wordpress --run
+
 # Install a single skill
 npx skills add jesusdavidweb/skills --skill wordpress-deep-audit
 
 # Target a specific coding agent
+npx skills add jesusdavidweb/skills --skill repo-audit -a antigravity
 npx skills add jesusdavidweb/skills --skill repo-audit -a codex
 npx skills add jesusdavidweb/skills --skill repo-audit -a claude-code
 npx skills add jesusdavidweb/skills --skill repo-audit -a opencode
@@ -116,18 +122,19 @@ OpenCode V2 users subscribed to the HTTP catalog are different: compatible versi
 
 OpenCode V2 users can skip manual installation and subscribe directly to the generated HTTP catalog.
 
-Add once to `~/.config/opencode/opencode.jsonc`:
+Add once to `~/.config/opencode/opencode.jsonc` (recommended: subscribe only to `core-global` globally plus your active domain preset instead of all 49 skills):
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
-    "https://skills.jesusdavid.net/"
+    "https://skills.jesusdavid.net/presets/core-global/",
+    "https://skills.jesusdavid.net/presets/wordpress/"
   ]
 }
 ```
 
-The catalog is generated from the same canonical skills and published at `skills.jesusdavid.net`. Each package has a deterministic content version, allowing compatible OpenCode versions to refresh changed skills instead of requiring a manual reinstall.
+Or subscribe to the full catalog at `https://skills.jesusdavid.net/`. Each preset feed (`https://skills.jesusdavid.net/presets/<preset>/`) is generated from the same canonical skills with deterministic content versions, allowing compatible OpenCode versions to refresh changed skills instead of requiring a manual reinstall.
 
 OpenCode V1 users should install through the `skills` CLI like any other supported agent.
 
@@ -164,7 +171,7 @@ skill/
 
 This keeps the initial context small while allowing an agent to load deeper material only when the task requires it.
 
-There are currently **21 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
+There are currently **24 deep skills**, covering the highest-risk or highest-complexity areas such as application security, WordPress operations, Cloudflare architecture, email deliverability, MCP development, OAuth, payments, webhooks, infrastructure, and performance.
 
 See [`docs/DEEP-SKILL.md`](docs/DEEP-SKILL.md).
 
@@ -172,7 +179,7 @@ See [`docs/DEEP-SKILL.md`](docs/DEEP-SKILL.md).
 
 `skills/` is the canonical source of truth. The repository intentionally avoids maintaining divergent copies for individual clients.
 
-The open `skills` CLI can distribute canonical Agent Skills to supported clients such as Codex, Claude Code, OpenCode, Cursor and many others. OpenCode V2 additionally has its native HTTP catalog distribution.
+The open `skills` CLI can distribute canonical Agent Skills to supported clients such as Antigravity, Codex, Claude Code, OpenCode, Cursor and many others. OpenCode V2 additionally has its native HTTP catalog distribution.
 
 See [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) for the compatibility model.
 
@@ -187,7 +194,7 @@ Every push and pull request validates:
 - reference Agent Skills validation;
 - deterministic catalog generation;
 - discovery through the open `skills` CLI;
-- installation into Codex, Claude Code, and OpenCode.
+- installation into Antigravity, Codex, Claude Code, and OpenCode.
 
 The OpenCode deployment workflow separately builds and validates the HTTP catalog before publishing it.
 

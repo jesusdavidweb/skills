@@ -121,9 +121,31 @@ npx skills add jesusdavidweb/skills -y --skill event-driven-data api-webhook-int
 
 Skills: `event-driven-data`, `api-webhook-integration`, `python-automation`
 
-## Helper script
+## Zero-clone CLI & OpenCode V2 feeds
 
-You can also print or run any preset from a local checkout:
+Install any preset without cloning the repository (Node.js >= 22):
+
+```bash
+npx --yes github:jesusdavidweb/skills --list
+npx --yes github:jesusdavidweb/skills core-global --global --run
+npx --yes github:jesusdavidweb/skills wordpress --run
+```
+
+Or subscribe in OpenCode V2 (`~/.config/opencode/opencode.jsonc`) to only the presets you need instead of the full catalog:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://skills.jesusdavid.net/presets/core-global/",
+    "https://skills.jesusdavid.net/presets/wordpress/"
+  ]
+}
+```
+
+Available OpenCode V2 preset URLs: `https://skills.jesusdavid.net/presets/<preset>/` (for example `core-global`, `wordpress`, `web-app`, `cloudflare`, `infra`, `security`, `email`, `product-seo`, `ai-agents`, `automation-data`).
+
+From a local checkout, you can also run:
 
 ```bash
 npm run preset -- --list

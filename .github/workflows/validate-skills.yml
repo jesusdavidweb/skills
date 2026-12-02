@@ -35,11 +35,11 @@ jobs:
             agentskills validate "$(dirname "$skill")"
           done < <(find skills -name SKILL.md -type f | sort)
 
-      - name: Generate catalog
-        run: npm run catalog
+      - name: Generate catalog and preset docs
+        run: npm run catalog && npm run presets:docs
 
-      - name: Ensure generated catalog is committed
-        run: git diff --exit-code -- catalog/skills.json
+      - name: Ensure generated catalog and preset docs are committed
+        run: git diff --exit-code -- catalog/skills.json docs/PRESETS.md
 
       - name: Verify skills CLI discovery
         shell: bash
