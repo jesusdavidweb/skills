@@ -1,0 +1,43 @@
+{
+  "skill": "agent-plugin-packaging",
+  "cases": [
+    {
+      "prompt": "Package our custom skills, MCP server, and slash commands into a reusable plugin for Claude Code and Codex.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "mcp-server-development"
+      ],
+      "expectations": [
+        "validate manifest, paths, and portability"
+      ]
+    },
+    {
+      "prompt": "Structure an agent extension bundle that works across OpenCode and Cursor.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "avoid client-specific lock-in where possible"
+      ]
+    },
+    {
+      "prompt": "Write a new SKILL.md file and eval fixture for this repository.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "skill-authoring"
+      ],
+      "expectations": [
+        "prefer skill-authoring"
+      ]
+    },
+    {
+      "prompt": "Hand off an in-progress debugging session to another AI coding agent.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "ai-agent-handoff"
+      ],
+      "expectations": [
+        "prefer ai-agent-handoff"
+      ]
+    }
+  ]
+}

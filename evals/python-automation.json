@@ -1,0 +1,44 @@
+{
+  "skill": "python-automation",
+  "cases": [
+    {
+      "prompt": "Write a Python CLI utility to fetch paginated REST API records, transform CSVs, and export a summary report.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "clean CLI structure, error handling, and typing"
+      ]
+    },
+    {
+      "prompt": "Build a scheduled Python maintenance script to clean stale S3 objects and log metrics.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "observability-incident-response"
+      ],
+      "expectations": [
+        "idempotent and safe dry-run option"
+      ]
+    },
+    {
+      "prompt": "Design an n8n workflow and Supabase webhook consumer with idempotency keys.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "event-driven-data",
+        "api-webhook-integration"
+      ],
+      "expectations": [
+        "prefer event-driven-data"
+      ]
+    },
+    {
+      "prompt": "Build a Next.js API route in TypeScript.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "typescript-web-stack"
+      ],
+      "expectations": [
+        "prefer typescript-web-stack"
+      ]
+    }
+  ]
+}

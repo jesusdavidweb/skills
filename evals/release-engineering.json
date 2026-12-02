@@ -1,0 +1,45 @@
+{
+  "skill": "release-engineering",
+  "cases": [
+    {
+      "prompt": "Prepare a production release with semantic versioning, changelog generation, migration sequencing, and rollback steps.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "production-change"
+      ],
+      "expectations": [
+        "verify release checklist and rollback"
+      ]
+    },
+    {
+      "prompt": "Automate tagged releases and artifact publishing in CI for our monorepo packages.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "github-delivery"
+      ],
+      "expectations": [
+        "ensure reproducible build and tag flow"
+      ]
+    },
+    {
+      "prompt": "Open a pull request and fix a lint error on a feature branch.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "github-delivery"
+      ],
+      "expectations": [
+        "prefer github-delivery"
+      ]
+    },
+    {
+      "prompt": "Audit our repository dependencies to decide whether to replace an ORM.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "dependency-architecture-review"
+      ],
+      "expectations": [
+        "prefer dependency-architecture-review"
+      ]
+    }
+  ]
+}

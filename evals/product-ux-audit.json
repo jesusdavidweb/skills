@@ -1,0 +1,43 @@
+{
+  "skill": "product-ux-audit",
+  "cases": [
+    {
+      "prompt": "Audit our SaaS signup, onboarding, and checkout funnel for usability friction, visual hierarchy, and accessibility gaps.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "web-quality-audit"
+      ],
+      "expectations": [
+        "identify friction points and concrete UX fixes"
+      ]
+    },
+    {
+      "prompt": "Review this complex settings dashboard to simplify navigation and form validation.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "cover information architecture and error states"
+      ]
+    },
+    {
+      "prompt": "Set up GA4 conversion events and attribution tracking on our signup flow.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "analytics-measurement"
+      ],
+      "expectations": [
+        "prefer analytics-measurement"
+      ]
+    },
+    {
+      "prompt": "Create Figma component variants and design token variables.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "figma-design-system"
+      ],
+      "expectations": [
+        "prefer figma-design-system"
+      ]
+    }
+  ]
+}

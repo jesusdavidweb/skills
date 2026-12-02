@@ -1,0 +1,45 @@
+{
+  "skill": "wp-cli-database-ops",
+  "cases": [
+    {
+      "prompt": "Run a safe WP-CLI search-replace across serialized options after changing our WordPress staging domain.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "production-change"
+      ],
+      "expectations": [
+        "dry-run before write",
+        "backup or rollback plan"
+      ]
+    },
+    {
+      "prompt": "Recover an admin account and inspect stuck WP-Cron events from the command line.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "use wp-cli commands",
+        "avoid destructive db edits without backup"
+      ]
+    },
+    {
+      "prompt": "WordPress is throwing a 502 Bad Gateway after a plugin update.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "wordpress-incident-debugging"
+      ],
+      "expectations": [
+        "prefer incident debugging"
+      ]
+    },
+    {
+      "prompt": "Fix responsive spacing on a Bricks Builder hero section.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "bricks-frontend"
+      ],
+      "expectations": [
+        "prefer Bricks frontend skill"
+      ]
+    }
+  ]
+}

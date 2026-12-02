@@ -1,0 +1,48 @@
+{
+  "skill": "production-change",
+  "cases": [
+    {
+      "prompt": "We need to run a live schema migration and update Nginx config on our production VPS.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "vps-nginx-cloudpanel"
+      ],
+      "expectations": [
+        "pre-flight state check",
+        "explicit rollback plan",
+        "post-change verification"
+      ]
+    },
+    {
+      "prompt": "Modify live Cloudflare DNS and Postfix transport maps on our production mail server.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "domain-dns-migration",
+        "postfix-selective-relay"
+      ],
+      "expectations": [
+        "verify current state before mutating"
+      ]
+    },
+    {
+      "prompt": "Refactor a local React utility function and add unit tests.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "testing-strategy"
+      ],
+      "expectations": [
+        "not a live production mutation"
+      ]
+    },
+    {
+      "prompt": "Investigate why a local unit test fails intermittently.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "bug-investigation"
+      ],
+      "expectations": [
+        "prefer bug-investigation"
+      ]
+    }
+  ]
+}

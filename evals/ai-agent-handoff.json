@@ -1,0 +1,43 @@
+{
+  "skill": "ai-agent-handoff",
+  "cases": [
+    {
+      "prompt": "Package our current debugging progress, verified constraints, and next steps so Claude Code or Codex can continue seamlessly.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "preserve evidence, decisions, and open risks"
+      ]
+    },
+    {
+      "prompt": "Create a structured handoff summary before transferring this multi-file refactor to another coding agent.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "repo-audit"
+      ],
+      "expectations": [
+        "include exact file paths and verification state"
+      ]
+    },
+    {
+      "prompt": "Package this skill and MCP server as a distributable plugin for Claude Code.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "agent-plugin-packaging"
+      ],
+      "expectations": [
+        "prefer agent-plugin-packaging"
+      ]
+    },
+    {
+      "prompt": "Create a new SKILL.md in this repository for Terraform audits.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "skill-authoring"
+      ],
+      "expectations": [
+        "prefer skill-authoring"
+      ]
+    }
+  ]
+}

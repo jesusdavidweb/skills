@@ -1,0 +1,45 @@
+{
+  "skill": "cloudflare-access-dns-security",
+  "cases": [
+    {
+      "prompt": "Users get an invalid scope or 403 error when signing in through Cloudflare Zero Trust Access.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "oauth-oidc-auth-integration"
+      ],
+      "expectations": [
+        "inspect Access policy and identity provider scopes"
+      ]
+    },
+    {
+      "prompt": "Audit our Cloudflare DNS records, proxying status, SSL/TLS mode, and WAF rules.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "cloudflare-platform"
+      ],
+      "expectations": [
+        "check DNS proxy and TLS strictness"
+      ]
+    },
+    {
+      "prompt": "Design a Cloudflare Worker with D1, KV, and Queues for background job processing.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "cloudflare-platform"
+      ],
+      "expectations": [
+        "prefer cloudflare-platform"
+      ]
+    },
+    {
+      "prompt": "Debug Nginx reverse proxy 502 errors on our Ubuntu VPS.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "vps-nginx-cloudpanel"
+      ],
+      "expectations": [
+        "prefer vps-nginx-cloudpanel"
+      ]
+    }
+  ]
+}

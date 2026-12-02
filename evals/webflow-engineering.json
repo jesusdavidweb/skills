@@ -1,0 +1,45 @@
+{
+  "skill": "webflow-engineering",
+  "cases": [
+    {
+      "prompt": "Architect a Webflow CMS collection structure with custom JavaScript filtering, SEO tags, and clean client handoff.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "seo-llm-discoverability"
+      ],
+      "expectations": [
+        "cover CMS limits, custom code placement, and handoff"
+      ]
+    },
+    {
+      "prompt": "Integrate a third-party booking widget and optimize asset loading on our Webflow site.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "web-quality-audit"
+      ],
+      "expectations": [
+        "avoid render-blocking custom scripts"
+      ]
+    },
+    {
+      "prompt": "Build a custom theme in WordPress using Bricks Builder.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "bricks-frontend"
+      ],
+      "expectations": [
+        "prefer bricks-frontend"
+      ]
+    },
+    {
+      "prompt": "Build an Astro and SvelteKit marketing site in TypeScript.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "typescript-web-stack"
+      ],
+      "expectations": [
+        "prefer typescript-web-stack"
+      ]
+    }
+  ]
+}

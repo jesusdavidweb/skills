@@ -1,0 +1,45 @@
+{
+  "skill": "dependency-architecture-review",
+  "cases": [
+    {
+      "prompt": "Evaluate whether we should migrate from Express to Fastify or keep our current Node.js stack.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "typescript-web-stack"
+      ],
+      "expectations": [
+        "assess trade-offs, debt, and migration cost"
+      ]
+    },
+    {
+      "prompt": "Audit our outdated npm dependencies, architectural bottlenecks, and technical debt before scaling.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "repo-audit"
+      ],
+      "expectations": [
+        "evidence-based dependency and coupling analysis"
+      ]
+    },
+    {
+      "prompt": "Map out the files and conventions of an unfamiliar repository.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "repo-audit"
+      ],
+      "expectations": [
+        "prefer repo-audit"
+      ]
+    },
+    {
+      "prompt": "Run a Core Web Vitals performance audit on our landing page.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "web-quality-audit"
+      ],
+      "expectations": [
+        "prefer web-quality-audit"
+      ]
+    }
+  ]
+}

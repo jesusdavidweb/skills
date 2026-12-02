@@ -1,0 +1,41 @@
+{
+  "skill": "skill-authoring",
+  "cases": [
+    {
+      "prompt": "Create a new deep skill in skills/ for Kubernetes debugging, including references and eval fixtures.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "follow SKILL.md frontmatter and preset rules"
+      ]
+    },
+    {
+      "prompt": "Split an oversized SKILL.md into a lean routing body and conditional references/ files.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "preserve progressive disclosure"
+      ]
+    },
+    {
+      "prompt": "Package an MCP server and skills into a Claude Code plugin.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "agent-plugin-packaging"
+      ],
+      "expectations": [
+        "prefer agent-plugin-packaging"
+      ]
+    },
+    {
+      "prompt": "Build a Model Context Protocol server with stdio transport.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "mcp-server-development"
+      ],
+      "expectations": [
+        "prefer mcp-server-development"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill": "domain-dns-migration",
+  "cases": [
+    {
+      "prompt": "Plan a zero-downtime migration of our domain DNS, SPF/DKIM/DMARC records, and origin server to a new host.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "production-change",
+        "email-deliverability"
+      ],
+      "expectations": [
+        "lower TTL beforehand",
+        "verify DNS and rollback plan"
+      ]
+    },
+    {
+      "prompt": "Move our primary web domain behind a new CDN and reverse proxy without breaking SSL.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "cdn-cache-strategy"
+      ],
+      "expectations": [
+        "verify origin TLS and cutover checks"
+      ]
+    },
+    {
+      "prompt": "Configure a Cloudflare Zero Trust Access policy for our internal admin panel.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "cloudflare-access-dns-security"
+      ],
+      "expectations": [
+        "prefer cloudflare-access-dns-security"
+      ]
+    },
+    {
+      "prompt": "Diagnose why Postfix outbound emails are landing in Gmail spam.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "email-deliverability"
+      ],
+      "expectations": [
+        "prefer email-deliverability"
+      ]
+    }
+  ]
+}

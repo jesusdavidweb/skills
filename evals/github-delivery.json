@@ -1,0 +1,45 @@
+{
+  "skill": "github-delivery",
+  "cases": [
+    {
+      "prompt": "Prepare a clean feature branch, split commits logically, open a PR, and fix failing GitHub Actions CI checks.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "code-review"
+      ],
+      "expectations": [
+        "verify branch state and CI logs"
+      ]
+    },
+    {
+      "prompt": "Address PR review feedback and verify merge readiness before merging to main.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "check diff, tests, and review comments"
+      ]
+    },
+    {
+      "prompt": "Plan a coordinated production database migration and versioned release rollout.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "release-engineering",
+        "production-change"
+      ],
+      "expectations": [
+        "prefer release-engineering"
+      ]
+    },
+    {
+      "prompt": "Review this TypeScript pull request diff for security vulnerabilities and missing tests.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "code-review",
+        "web-app-security"
+      ],
+      "expectations": [
+        "prefer code-review"
+      ]
+    }
+  ]
+}

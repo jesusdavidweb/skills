@@ -1,0 +1,45 @@
+{
+  "skill": "affiliate-content-platform",
+  "cases": [
+    {
+      "prompt": "Design an affiliate comparison site with merchant product feeds, outbound link attribution, and FTC disclosure compliance.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "seo-llm-discoverability"
+      ],
+      "expectations": [
+        "cover feed sync, link attributes, and disclosures"
+      ]
+    },
+    {
+      "prompt": "Structure programmatic review pages and merchant click tracking for an editorial affiliate platform.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "analytics-measurement"
+      ],
+      "expectations": [
+        "ensure clean attribution and editorial quality"
+      ]
+    },
+    {
+      "prompt": "Debug WooCommerce checkout webhooks and HPOS order status updates.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "woocommerce-engineering"
+      ],
+      "expectations": [
+        "prefer woocommerce-engineering"
+      ]
+    },
+    {
+      "prompt": "Set up consent-aware GA4 event tracking for a SaaS app.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "analytics-measurement"
+      ],
+      "expectations": [
+        "prefer analytics-measurement"
+      ]
+    }
+  ]
+}

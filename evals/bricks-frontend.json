@@ -1,0 +1,46 @@
+{
+  "skill": "bricks-frontend",
+  "cases": [
+    {
+      "prompt": "Build a responsive WooCommerce product archive template in Bricks Builder with dynamic data and custom CSS.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "woocommerce-engineering"
+      ],
+      "expectations": [
+        "inspect Bricks structure",
+        "clean responsive CSS"
+      ]
+    },
+    {
+      "prompt": "Debug a layout shift and broken accordion interaction on our Bricks Builder landing page.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "web-quality-audit"
+      ],
+      "expectations": [
+        "inspect frontend DOM and Bricks classes"
+      ]
+    },
+    {
+      "prompt": "Run a full server, database, and cron audit on this WordPress site.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "wordpress-deep-audit"
+      ],
+      "expectations": [
+        "prefer wordpress-deep-audit"
+      ]
+    },
+    {
+      "prompt": "Reset a locked WordPress admin password via WP-CLI.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "wp-cli-database-ops"
+      ],
+      "expectations": [
+        "prefer wp-cli-database-ops"
+      ]
+    }
+  ]
+}

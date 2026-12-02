@@ -1,0 +1,43 @@
+{
+  "skill": "analytics-measurement",
+  "cases": [
+    {
+      "prompt": "Design a clean event taxonomy, conversion funnel, and consent-aware analytics setup for our web app.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "product-ux-audit"
+      ],
+      "expectations": [
+        "cover event naming, consent mode, and attribution"
+      ]
+    },
+    {
+      "prompt": "Audit why purchase conversions are double-firing and missing UTM attribution in marketing reports.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "verify deduplication and attribution persistence"
+      ]
+    },
+    {
+      "prompt": "Audit our checkout UI for form friction and poor mobile contrast.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "product-ux-audit"
+      ],
+      "expectations": [
+        "prefer product-ux-audit"
+      ]
+    },
+    {
+      "prompt": "Improve structured data and robots.txt for LLM search discoverability.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "seo-llm-discoverability"
+      ],
+      "expectations": [
+        "prefer seo-llm-discoverability"
+      ]
+    }
+  ]
+}

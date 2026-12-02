@@ -1,0 +1,44 @@
+{
+  "skill": "localization-i18n",
+  "cases": [
+    {
+      "prompt": "Implement locale routing (/en, /es), translation dictionaries, hreflang tags, and currency formatting in our Next.js app.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "typescript-web-stack",
+        "seo-llm-discoverability"
+      ],
+      "expectations": [
+        "cover locale negotiation, fallbacks, and localized SEO"
+      ]
+    },
+    {
+      "prompt": "Audit our multilingual web app for missing translation keys and broken RTL or date formatting.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "check ICU/formatting and fallback behavior"
+      ]
+    },
+    {
+      "prompt": "Improve canonical tags and XML sitemaps on our English-only marketing site.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "seo-llm-discoverability"
+      ],
+      "expectations": [
+        "prefer seo-llm-discoverability"
+      ]
+    },
+    {
+      "prompt": "Optimize Core Web Vitals on our checkout page.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "web-quality-audit"
+      ],
+      "expectations": [
+        "prefer web-quality-audit"
+      ]
+    }
+  ]
+}

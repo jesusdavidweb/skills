@@ -1,0 +1,43 @@
+{
+  "skill": "figma-design-system",
+  "cases": [
+    {
+      "prompt": "Audit our Figma design tokens, component variants, and responsive auto-layout rules, and map them to Tailwind CSS.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "typescript-web-stack"
+      ],
+      "expectations": [
+        "align Figma variables with code tokens"
+      ]
+    },
+    {
+      "prompt": "Structure a multi-brand component library in Figma with semantic color and spacing variables.",
+      "shouldActivate": true,
+      "alsoConsider": [],
+      "expectations": [
+        "cover naming, modes, and component states"
+      ]
+    },
+    {
+      "prompt": "Audit our live SaaS onboarding flow for conversion drop-offs and accessibility issues.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "product-ux-audit"
+      ],
+      "expectations": [
+        "prefer product-ux-audit"
+      ]
+    },
+    {
+      "prompt": "Debug a CSS grid issue in Bricks Builder.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "bricks-frontend"
+      ],
+      "expectations": [
+        "prefer bricks-frontend"
+      ]
+    }
+  ]
+}

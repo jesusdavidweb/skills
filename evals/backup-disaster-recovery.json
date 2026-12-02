@@ -1,0 +1,46 @@
+{
+  "skill": "backup-disaster-recovery",
+  "cases": [
+    {
+      "prompt": "Audit our Docker volume, PostgreSQL, and VPS backup strategy and design a restore drill.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "docker-dokploy"
+      ],
+      "expectations": [
+        "verify off-site backups and restore testing"
+      ]
+    },
+    {
+      "prompt": "Set up automated backups and recovery runbooks for a WordPress and mail server stack.",
+      "shouldActivate": true,
+      "alsoConsider": [
+        "production-change"
+      ],
+      "expectations": [
+        "cover DB, files, and mail state"
+      ]
+    },
+    {
+      "prompt": "Deploy a new Dokploy service with Traefik labels.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "dokploy-production",
+        "docker-dokploy"
+      ],
+      "expectations": [
+        "prefer docker/dokploy deployment"
+      ]
+    },
+    {
+      "prompt": "Write a GitHub Actions workflow for semantic versioning and npm releases.",
+      "shouldActivate": false,
+      "alsoConsider": [
+        "release-engineering"
+      ],
+      "expectations": [
+        "prefer release-engineering"
+      ]
+    }
+  ]
+}
