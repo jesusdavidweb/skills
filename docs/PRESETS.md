@@ -6,18 +6,20 @@ Install only the skills you need to keep agent context lean. Keep `core-global` 
 
 ## Overview
 
-| Preset | Scope | Skills | Est. frontmatter tokens | Description |
-| --- | --- | --- | --- | --- |
-| `core-global` | `global` | 7 | ~332 | Universal engineering workflows safe to keep installed globally across all repositories. |
-| `wordpress` | `project` | 6 | ~375 | WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations. |
-| `web-app` | `project` | 6 | ~350 | TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases. |
-| `cloudflare` | `project` | 4 | ~223 | Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations. |
-| `infra` | `project` | 7 | ~408 | Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases. |
-| `security` | `project` | 5 | ~327 | Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense. |
-| `email` | `project` | 5 | ~349 | Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability. |
-| `product-seo` | `project` | 6 | ~336 | Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow. |
-| `ai-agents` | `project` | 5 | ~293 | MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring. |
-| `automation-data` | `project` | 3 | ~163 | Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation. |
+| Preset | Scope | Skills | Est. metadata tokens | % of 20k AGY cap | Description |
+| --- | --- | --- | --- | --- | --- |
+| `core-global` | `global` | 7 | ~386 | 1.9% | Universal engineering workflows safe to keep installed globally across all repositories. |
+| `wordpress` | `project` | 6 | ~428 | 2.1% | WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations. |
+| `web-app` | `project` | 6 | ~397 | 2.0% | TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases. |
+| `cloudflare` | `project` | 4 | ~257 | 1.3% | Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations. |
+| `infra` | `project` | 7 | ~467 | 2.3% | Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases. |
+| `security` | `project` | 5 | ~371 | 1.9% | Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense. |
+| `email` | `project` | 5 | ~393 | 2.0% | Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability. |
+| `product-seo` | `project` | 6 | ~386 | 1.9% | Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow. |
+| `ai-agents` | `project` | 5 | ~335 | 1.7% | MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring. |
+| `automation-data` | `project` | 3 | ~186 | 0.9% | Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation. |
+
+> **Antigravity budget note:** Antigravity enforces a dedicated **20,000-token** `Rules` budget and a separate **20,000-token** `Other Customizations` budget shared across **Skills** (`name` + path + `description`), custom subagents, workflows, and MCP tools. Even the heaviest recommended combination (`core-global` + `infra` + `wordpress`, 20 unique skills) uses only **~1281 tokens (6.4%)**, leaving generous headroom for MCP servers.
 
 ## Install commands
 
@@ -123,12 +125,13 @@ Skills: `event-driven-data`, `api-webhook-integration`, `python-automation`
 
 ## Zero-clone CLI & OpenCode V2 feeds
 
-Install any preset without cloning the repository (Node.js >= 22):
+Install any preset or audit your local Antigravity skill footprint without cloning the repository (Node.js >= 22):
 
 ```bash
 npx --yes github:jesusdavidweb/skills --list
 npx --yes github:jesusdavidweb/skills core-global --global --run
 npx --yes github:jesusdavidweb/skills wordpress --run
+npx --yes github:jesusdavidweb/skills --doctor
 ```
 
 Or subscribe in OpenCode V2 (`~/.config/opencode/opencode.jsonc`) to only the presets you need instead of the full catalog:
@@ -151,4 +154,5 @@ From a local checkout, you can also run:
 npm run preset -- --list
 npm run preset -- core-global --global --run
 npm run preset -- wordpress --run
+npm run doctor
 ```

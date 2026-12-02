@@ -39,7 +39,7 @@ jobs:
         run: npm run catalog && npm run presets:docs
 
       - name: Ensure generated catalog and preset docs are committed
-        run: git diff --exit-code -- catalog/skills.json docs/PRESETS.md
+        run: git diff --exit-code -- catalog/skills.json catalog/presets.json docs/PRESETS.md
 
       - name: Verify skills CLI discovery
         shell: bash

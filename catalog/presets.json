@@ -1,10 +1,16 @@
 {
   "schemaVersion": 1,
   "repository": "jesusdavidweb/skills",
+  "antigravityBudget": {
+    "otherCustomizationsTokens": 20000,
+    "warnSinglePresetTokens": 1000,
+    "warnRecommendedComboTokens": 2000
+  },
   "presets": {
     "core-global": {
       "scope": "global",
       "description": "Universal engineering workflows safe to keep installed globally across all repositories.",
+      "estMetadataTokens": 386,
       "skills": [
         "repo-audit",
         "bug-investigation",
@@ -18,6 +24,7 @@
     "wordpress": {
       "scope": "project",
       "description": "WordPress and WooCommerce auditing, incident debugging, hardening, Bricks, and WP-CLI operations.",
+      "estMetadataTokens": 428,
       "skills": [
         "wordpress-deep-audit",
         "wordpress-incident-debugging",
@@ -30,6 +37,7 @@
     "web-app": {
       "scope": "project",
       "description": "TypeScript web engineering, Core Web Vitals, webhooks, caching, localization, and releases.",
+      "estMetadataTokens": 397,
       "skills": [
         "typescript-web-stack",
         "web-quality-audit",
@@ -42,6 +50,7 @@
     "cloudflare": {
       "scope": "project",
       "description": "Cloudflare Workers, D1/KV/R2/Queues/Durable Objects, Zero Trust Access, DNS, caching, and migrations.",
+      "estMetadataTokens": 257,
       "skills": [
         "cloudflare-platform",
         "cloudflare-access-dns-security",
@@ -52,6 +61,7 @@
     "infra": {
       "scope": "project",
       "description": "Docker/Compose, Dokploy, Linux VPS/Nginx/CloudPanel, observability, backups, DNS, and releases.",
+      "estMetadataTokens": 467,
       "skills": [
         "docker-dokploy",
         "dokploy-production",
@@ -65,6 +75,7 @@
     "security": {
       "scope": "project",
       "description": "Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense.",
+      "estMetadataTokens": 371,
       "skills": [
         "web-app-security",
         "oauth-oidc-auth-integration",
@@ -76,6 +87,7 @@
     "email": {
       "scope": "project",
       "description": "Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability.",
+      "estMetadataTokens": 393,
       "skills": [
         "email-deliverability",
         "smtp-production-debugging",
@@ -87,6 +99,7 @@
     "product-seo": {
       "scope": "project",
       "description": "Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow.",
+      "estMetadataTokens": 386,
       "skills": [
         "seo-llm-discoverability",
         "analytics-measurement",
@@ -99,6 +112,7 @@
     "ai-agents": {
       "scope": "project",
       "description": "MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring.",
+      "estMetadataTokens": 335,
       "skills": [
         "mcp-server-development",
         "agent-plugin-packaging",
@@ -110,6 +124,7 @@
     "automation-data": {
       "scope": "project",
       "description": "Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation.",
+      "estMetadataTokens": 186,
       "skills": [
         "event-driven-data",
         "api-webhook-integration",

@@ -13,8 +13,10 @@
     "validate:presets": "node --experimental-strip-types scripts/validate-presets.ts",
     "catalog": "node --experimental-strip-types scripts/generate-catalog.ts",
     "catalog:opencode": "node --experimental-strip-types scripts/generate-opencode-catalog.ts",
+    "plugins:antigravity": "node --experimental-strip-types scripts/generate-antigravity-plugins.ts",
     "presets:docs": "node --experimental-strip-types scripts/generate-presets-docs.ts",
     "preset": "node --experimental-strip-types scripts/install-preset.ts",
+    "doctor": "node --experimental-strip-types scripts/doctor.ts",
     "skills:list": "npx --yes skills@latest add . --list"
   },
   "engines": { "node": ">=22" },

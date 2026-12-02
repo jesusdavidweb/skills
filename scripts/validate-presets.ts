@@ -1,45 +1,45 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { renderPresetsDoc } from './generate-presets-docs.ts';
-
-type Preset = {
-  scope: string;
-  description: string;
-  skills: string[];
-};
-
-type PresetsFile = {
-  schemaVersion: number;
-  repository: string;
-  presets: Record<string, Preset>;
-};
+import {
+  computePresetMetrics,
+  renderPresetsDoc,
+  type PresetsFile,
+} from './generate-presets-docs.ts';
+import {
+  ANTIGRAVITY_CUSTOMIZATION_BUDGET,
+  DEFAULT_WARN_COMBO_TOKENS,
+  DEFAULT_WARN_SINGLE_PRESET_TOKENS,
+  walkCanonicalSkills,
+} from './lib/skill-metadata.ts';
 
 const ROOT = process.cwd();
 const PRESETS_PATH = join(ROOT, 'catalog', 'presets.json');
 const DOCS_PATH = join(ROOT, 'docs', 'PRESETS.md');
 const SKILLS_ROOT = join(ROOT, 'skills');
 
-async function walkSkills(dir: string): Promise<string[]> {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out: string[] = [];
-  for (const entry of entries) {
-    const p = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...await walkSkills(p));
-    else if (entry.name === 'SKILL.md') out.push(p);
-  }
-  return out;
-}
-
-const skillNames = new Set<string>();
-for (const file of await walkSkills(SKILLS_ROOT)) {
-  const text = await readFile(file, 'utf8');
-  const name = text.match(/^name:\s*(.+)$/m)?.[1]?.trim();
-  if (name) skillNames.add(name);
-}
+const canonicalSkills = await walkCanonicalSkills(SKILLS_ROOT);
+const skillNames = new Set<string>(canonicalSkills.map((s) => s.name));
 
 const data = JSON.parse(await readFile(PRESETS_PATH, 'utf8')) as PresetsFile;
 const errors: string[] = [];
+const warnings: string[] = [];
 const covered = new Set<string>();
+
+const capTokens =
+  data.antigravityBudget?.otherCustomizationsTokens ?? ANTIGRAVITY_CUSTOMIZATION_BUDGET;
+const warnSingleTokens =
+  data.antigravityBudget?.warnSinglePresetTokens ?? DEFAULT_WARN_SINGLE_PRESET_TOKENS;
+const warnComboTokens =
+  data.antigravityBudget?.warnRecommendedComboTokens ?? DEFAULT_WARN_COMBO_TOKENS;
+
+if (data.antigravityBudget) {
+  if (
+    typeof data.antigravityBudget.otherCustomizationsTokens !== 'number' ||
+    data.antigravityBudget.otherCustomizationsTokens <= 0
+  ) {
+    errors.push('catalog/presets.json: antigravityBudget.otherCustomizationsTokens must be > 0');
+  }
+}
 
 if (!data.presets || typeof data.presets !== 'object') {
   errors.push('catalog/presets.json: missing presets object');
@@ -80,14 +80,41 @@ for (const skill of skillNames) {
   }
 }
 
+const metrics = await computePresetMetrics(data);
+for (const metric of metrics.perPreset) {
+  const recorded = data.presets[metric.name]?.estMetadataTokens;
+  if (typeof recorded !== 'number' || recorded !== metric.estMetadataTokens) {
+    errors.push(
+      `preset '${metric.name}': estMetadataTokens (${recorded ?? 'missing'}) != calculated (${metric.estMetadataTokens}) — run \`npm run presets:docs\``,
+    );
+  }
+  if (metric.estMetadataTokens > warnSingleTokens) {
+    warnings.push(
+      `preset '${metric.name}' metadata footprint (~${metric.estMetadataTokens} tokens, ${metric.pctOfCap.toFixed(1)}% of ${capTokens}) exceeds ${warnSingleTokens}-token guardrail`,
+    );
+  }
+}
+
+if (metrics.worstComboTokens > warnComboTokens) {
+  warnings.push(
+    `recommended combo (${metrics.worstComboPresets.join(' + ')}) uses ~${metrics.worstComboTokens} tokens (${metrics.worstComboPct.toFixed(1)}% of ${capTokens}), exceeding ${warnComboTokens}-token guardrail`,
+  );
+}
+
 try {
   const expectedDoc = await renderPresetsDoc();
   const actualDoc = await readFile(DOCS_PATH, 'utf8');
   if (actualDoc !== expectedDoc) {
-    errors.push('docs/PRESETS.md is out of sync with catalog/presets.json (run `npm run presets:docs`)');
+    errors.push(
+      'docs/PRESETS.md is out of sync with catalog/presets.json (run `npm run presets:docs`)',
+    );
   }
 } catch {
   errors.push('docs/PRESETS.md is missing (run `npm run presets:docs`)');
+}
+
+for (const w of warnings) {
+  console.warn(`WARN  ${w}`);
 }
 
 if (errors.length) {
@@ -95,4 +122,6 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Preset validation passed (${Object.keys(data.presets).length} presets, ${covered.size}/${skillNames.size} skills covered).`);
+console.log(
+  `Preset validation passed (${Object.keys(data.presets).length} presets, ${covered.size}/${skillNames.size} skills covered; max recommended combo ${metrics.worstComboPresets.join(' + ')} = ~${metrics.worstComboTokens} tokens / ${metrics.worstComboPct.toFixed(1)}% of ${capTokens}).`,
+);

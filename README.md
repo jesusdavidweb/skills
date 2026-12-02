@@ -68,6 +68,7 @@ npx skills add jesusdavidweb/skills -y --skill wordpress-deep-audit wordpress-in
 npx --yes github:jesusdavidweb/skills --list
 npx --yes github:jesusdavidweb/skills core-global --global --run
 npx --yes github:jesusdavidweb/skills wordpress --run
+npx --yes github:jesusdavidweb/skills --doctor
 
 # Install a single skill
 npx skills add jesusdavidweb/skills --skill wordpress-deep-audit
@@ -213,7 +214,8 @@ skills/
 ├── skills/                  # canonical Agent Skills
 ├── evals/                   # activation and boundary fixtures
 ├── catalog/                 # machine-readable canonical inventory & presets
-├── scripts/                 # repository validation, presets, and catalog generation
+├── bin/                     # zero-clone preset runner and --doctor entrypoint
+├── scripts/                 # repository validation, presets, doctor, and catalog generation
 ├── templates/               # starting point for new skills
 ├── docs/                    # installation, presets, compatibility and deep-skill docs
 └── .github/                 # CI, deployment, issue and PR templates

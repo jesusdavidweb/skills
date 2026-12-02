@@ -21,11 +21,13 @@ function usage(): void {
   console.log(`Usage:
   npm run preset -- --list
   npm run preset -- <preset-name> [--global] [-a <agent>] [--source <repo-or-path>] [--copy] [--run]
+  npm run doctor [-- [--cwd <path>] [--no-global] [--json]]
 
 Options:
   --list              List available presets
+  --doctor            Run read-only Antigravity discovery & budget diagnostics
   --global, -g        Install globally instead of project-level
-  -a, --agent <name>  Target a specific agent (e.g. codex, claude-code, opencode)
+  -a, --agent <name>  Target a specific agent (e.g. antigravity, codex, claude-code, opencode)
   --source <target>   Override source (default: jesusdavidweb/skills; use . for local checkout)
   --copy              Copy files instead of symlinking
   --run               Execute the command instead of only printing it`);

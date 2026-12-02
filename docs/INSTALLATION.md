@@ -51,6 +51,41 @@ npm run preset -- core-global --global --run
 npm run preset -- wordpress --run
 ```
 
+Or without cloning the repository (Node.js >= 22):
+
+```bash
+npx --yes github:jesusdavidweb/skills --list
+npx --yes github:jesusdavidweb/skills core-global --global --run
+npx --yes github:jesusdavidweb/skills wordpress --run
+npx --yes github:jesusdavidweb/skills --doctor
+```
+
+## Antigravity setup, budgets, and `--doctor`
+
+Antigravity separates its customization context into two **20,000-token** caps:
+
+- **`Rules` (20,000 tokens)**: `AGENTS.md`, `GEMINI.md`, and `.agents/rules/*.md`.
+- **`Other Customizations` (20,000 tokens)**: shared across **Skills** (`name` + path + `description`), custom subagents, workflows, and **MCP server tools**. When exceeded, Antigravity evicts the largest entries first.
+
+Recommended Antigravity practices:
+
+1. **Keep global lean**: install only `core-global` globally (`-g -a antigravity`) and install 1–2 domain presets per project (`.agents/skills/`). Avoid `--all -g` when you also run MCP servers.
+2. **Avoid physical duplicates across global roots**: when targeting multiple agents globally (e.g., `-a codex -a antigravity`), let `skills` symlink `~/.gemini/config/skills/<skill>` to `~/.agents/skills/<skill>` instead of passing `--copy`.
+3. **Audit your setup with `--doctor`** (read-only; inspects workspace and global roots without modifying any files):
+
+```bash
+npx --yes github:jesusdavidweb/skills --doctor
+# Local checkout:
+npm run doctor
+```
+
+4. **Optional toggleable plugin bundles**: if you prefer enabling/disabling whole domain presets inside Antigravity (0 tokens when disabled), build the optional local plugin bundles and install the ones you need:
+
+```bash
+npm run plugins:antigravity
+agy plugin install ./.dist/antigravity-plugins/jedavid-wordpress
+```
+
 ## OpenCode V2: recommended HTTP catalog
 
 The repository publishes a generated OpenCode V2 HTTP catalog at `https://skills.jesusdavid.net/`. Add it once to your global `~/.config/opencode/opencode.jsonc`:
