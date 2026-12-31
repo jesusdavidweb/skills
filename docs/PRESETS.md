@@ -16,7 +16,7 @@ Install only the skills you need to keep agent context lean. Keep `core-global` 
 | `security` | `project` | 5 | ~371 | 1.9% | Web app security, OAuth/OIDC, payment flows, secret management, and prompt-injection defense. |
 | `email` | `project` | 5 | ~393 | 2.0% | Outbound email deliverability, SMTP debugging, Postfix/BillionMail, selective relay, and observability. |
 | `product-seo` | `project` | 6 | ~386 | 1.9% | Technical SEO/LLM discoverability, analytics, UX audits, Figma design systems, affiliate, and Webflow. |
-| `ai-agents` | `project` | 5 | ~335 | 1.7% | MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring. |
+| `ai-agents` | `project` | 6 | ~406 | 2.0% | MCP server development, plugin packaging, prompt-injection defense, coding prompts, agent handoffs, and skill authoring. |
 | `automation-data` | `project` | 3 | ~186 | 0.9% | Event-driven integrations, webhooks, PostgreSQL/Supabase, n8n orchestration, and Python automation. |
 
 > **Antigravity budget note:** Antigravity enforces a dedicated **20,000-token** `Rules` budget and a separate **20,000-token** `Other Customizations` budget shared across **Skills** (`name` + path + `description`), custom subagents, workflows, and MCP tools. Even the heaviest recommended combination (`core-global` + `infra` + `wordpress`, 20 unique skills) uses only **~1281 tokens (6.4%)**, leaving generous headroom for MCP servers.
@@ -105,13 +105,13 @@ Skills: `seo-llm-discoverability`, `analytics-measurement`, `product-ux-audit`, 
 
 ### `ai-agents` (Project (run inside the target repository))
 
-MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring.
+MCP server development, plugin packaging, prompt-injection defense, coding prompts, agent handoffs, and skill authoring.
 
 ```bash
-npx skills add jesusdavidweb/skills -y --skill mcp-server-development agent-plugin-packaging prompt-injection-defense ai-agent-handoff skill-authoring
+npx skills add jesusdavidweb/skills -y --skill mcp-server-development agent-plugin-packaging prompt-injection-defense ai-agent-handoff agent-prompt skill-authoring
 ```
 
-Skills: `mcp-server-development`, `agent-plugin-packaging`, `prompt-injection-defense`, `ai-agent-handoff`, `skill-authoring`
+Skills: `mcp-server-development`, `agent-plugin-packaging`, `prompt-injection-defense`, `ai-agent-handoff`, `agent-prompt`, `skill-authoring`
 
 ### `automation-data` (Project (run inside the target repository))
 

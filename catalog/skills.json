@@ -2,12 +2,20 @@
   "schemaVersion": 1,
   "repository": "jesusdavidweb/skills",
   "license": "MIT",
-  "skillCount": 49,
+  "skillCount": 50,
   "skills": [
     {
       "name": "agent-plugin-packaging",
       "category": "ai",
       "path": "skills/ai/agent-plugin-packaging/SKILL.md",
+      "presets": [
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "agent-prompt",
+      "category": "ai",
+      "path": "skills/ai/agent-prompt/SKILL.md",
       "presets": [
         "ai-agents"
       ]

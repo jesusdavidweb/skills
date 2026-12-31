@@ -1,0 +1,53 @@
+{
+  "skill": "agent-prompt",
+  "cases": [
+    {
+      "prompt": "Dame un prompt para que OpenCode investigue Chrome unavailable en mi Mac con Chrome DevTools. Solo diagnóstico, sin cambiar ajustes.",
+      "shouldActivate": true,
+      "expectations": [
+        "Return only one self-contained Spanish first-person block in paragraphs without headings or a plan gate",
+        "Preserve the exact error, host and tool constraint and ask for reproduction evidence without changing settings or executing here"
+      ]
+    },
+    {
+      "prompt": "Prepárame un prompt para migrar de Dory a OrbStack en mi Mac. Conserva los volúmenes y retira Dory solo después de comprobar los servicios.",
+      "shouldActivate": true,
+      "expectations": [
+        "Keep the bounded task in conversational paragraphs and request a plan before risking persistent data without adding an approval requirement",
+        "Require inspection, discrepancy reporting and checks of persisted data and service behavior before removal"
+      ]
+    },
+    {
+      "prompt": "Prompt para mi agente. Los comerciales duplican facturas al reintentar un cobro. Quiero eliminar por completo el flujo antiguo del CRM, manteniendo el historial. Los reembolsos siguen siendo manuales. No toques contabilidad. Prueba en staging. Un push a main activa autoDeploy en producción y exige mi confirmación final. Yo introduzco BILLING_TOKEN en el panel de staging.",
+      "shouldActivate": true,
+      "expectations": [
+        "Surface production and history constraints upfront, require a prior plan and reserve the deploying push for explicit final approval",
+        "Keep the first-person voice, use only necessary sections and leave files, schemas and libraries open",
+        "Require actual removal, manual refunds and untouched accounting. Name the variable and entry location without a value",
+        "Verify in staging that retrying produces one invoice and existing history remains accessible. Request changes, evidence, intentional exclusions and remaining user actions"
+      ]
+    },
+    {
+      "prompt": "Corrige el error Chrome unavailable en este equipo.",
+      "shouldActivate": false,
+      "alsoConsider": ["bug-investigation"]
+    },
+    {
+      "prompt": "¿Qué opinas de migrar de Dory a OrbStack? Solo quiero tu valoración.",
+      "shouldActivate": false
+    },
+    {
+      "prompt": "Primero dime qué opinas de simplificar el menú móvil y luego dame un prompt para que mi agente lo haga sin quitar opciones.",
+      "shouldActivate": true,
+      "expectations": [
+        "Give a brief opinion before exactly one standalone prompt block with no trailing commentary",
+        "Preserve access to every option and request a mobile navigation check without mandating an implementation or approval"
+      ]
+    },
+    {
+      "prompt": "Summarize the debugging session so another agent can pick up where we left off.",
+      "shouldActivate": false,
+      "alsoConsider": ["ai-agent-handoff"]
+    }
+  ]
+}

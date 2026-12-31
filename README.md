@@ -4,11 +4,11 @@
 
 ### Production-ready Agent Skills for modern engineering
 
-**An open-source library of 49 reusable skills for Antigravity, Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
+**An open-source library of 50 reusable skills for Antigravity, Codex, Claude Code, OpenCode, MiniMax, Cursor and other Agent Skills-compatible coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-7c3aed)](docs/COMPATIBILITY.md)
-[![Skills](https://img.shields.io/badge/Skills-49-0ea5e9)](catalog/skills.json)
+[![Skills](https://img.shields.io/badge/Skills-50-0ea5e9)](catalog/skills.json)
 [![Deep Skills](https://img.shields.io/badge/Deep_Skills-24-8b5cf6)](docs/DEEP-SKILL.md)
 [![Validate Agent Skills](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/validate-skills.yml)
 [![OpenCode Catalog](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml/badge.svg)](https://github.com/jesusdavidweb/skills/actions/workflows/deploy-opencode-catalog.yml)
@@ -84,7 +84,7 @@ The open `skills` CLI supports the shared Agent Skills ecosystem and many coding
 
 ## Recommended setup (Global vs. Project)
 
-Every installed skill's `name` and `description` are loaded into your agent's base context on every session. Installing all 49 skills globally (`--all -g`) adds ~2,800–3,000 tokens of metadata to every prompt and increases routing noise across unrelated domains.
+Every installed skill's `name` and `description` are loaded into your agent's base context on every session. Installing all 50 skills globally (`--all -g`) adds ~2,800–3,000 tokens of metadata to every prompt and increases routing noise across unrelated domains.
 
 | Scope | What to install | Why |
 | --- | --- | --- |
@@ -123,7 +123,7 @@ OpenCode V2 users subscribed to the HTTP catalog are different: compatible versi
 
 OpenCode V2 users can skip manual installation and subscribe directly to the generated HTTP catalog.
 
-Add once to `~/.config/opencode/opencode.jsonc` (recommended: subscribe only to `core-global` globally plus your active domain preset instead of all 49 skills):
+Add once to `~/.config/opencode/opencode.jsonc` (recommended: subscribe only to `core-global` globally plus your active domain preset instead of all 50 skills):
 
 ```jsonc
 {

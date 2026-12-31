@@ -111,13 +111,14 @@
     },
     "ai-agents": {
       "scope": "project",
-      "description": "MCP server development, plugin packaging, prompt-injection defense, agent handoffs, and skill authoring.",
-      "estMetadataTokens": 335,
+      "description": "MCP server development, plugin packaging, prompt-injection defense, coding prompts, agent handoffs, and skill authoring.",
+      "estMetadataTokens": 406,
       "skills": [
         "mcp-server-development",
         "agent-plugin-packaging",
         "prompt-injection-defense",
         "ai-agent-handoff",
+        "agent-prompt",
         "skill-authoring"
       ]
     },
