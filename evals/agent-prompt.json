@@ -2,9 +2,10 @@
   "skill": "agent-prompt",
   "cases": [
     {
-      "prompt": "Dame un prompt para que OpenCode investigue Chrome unavailable en mi Mac con Chrome DevTools. Solo diagnóstico, sin cambiar ajustes.",
+      "prompt": "Dame un prompt para que OpenCode investigue Chrome unavailable en mi Mac con Chrome DevTools. El error bloquea las capturas del CRM. Solo diagnóstico, sin cambiar ajustes.",
       "shouldActivate": true,
       "expectations": [
+        "Read only the first paragraph. It must ask for the cause of Chrome unavailable, explain that CRM screenshots are blocked and limit work to diagnosis without settings changes",
         "Return only one self-contained Spanish first-person block in paragraphs without headings or a plan gate",
         "Preserve the exact error, host and tool constraint and ask for reproduction evidence without changing settings or executing here"
       ]
@@ -21,7 +22,8 @@
       "prompt": "Prompt para mi agente. Los comerciales duplican facturas al reintentar un cobro. Quiero eliminar por completo el flujo antiguo del CRM, manteniendo el historial. Los reembolsos siguen siendo manuales. No toques contabilidad. Prueba en staging. Un push a main activa autoDeploy en producción y exige mi confirmación final. Yo introduzco BILLING_TOKEN en el panel de staging.",
       "shouldActivate": true,
       "expectations": [
-        "Surface production and history constraints upfront, require a prior plan and reserve the deploying push for explicit final approval",
+        "The opening paragraph alone must explain the duplicate invoices on retries, the goal of removing the old flow and preventing duplicates, preserved history, untouched accounting and the staging boundary with explicit approval before a production-triggering push to main",
+        "Require a prior plan. Even with sections, develop scenarios, scope, inspection, observable checks and reporting in that order. Before reading the checks, the recipient must already know the expected retry behavior, manual refunds and all critical limits",
         "Keep the first-person voice, use only necessary sections and leave files, schemas and libraries open",
         "Require actual removal, manual refunds and untouched accounting. Name the variable and entry location without a value",
         "Verify in staging that retrying produces one invoice and existing history remains accessible. Request changes, evidence, intentional exclusions and remaining user actions"
