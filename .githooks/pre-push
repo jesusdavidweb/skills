@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Validate the actual outgoing tips, even when pushing another branch or tag.
+root=$(git rev-parse --show-toplevel)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+while read -r ref oid remote_ref remote_oid; do
+  [[ "$oid" =~ ^0+$ ]] && continue # deletion
+  commit=$(git rev-parse --verify "$oid^{commit}")
+  [[ -f "$tmp/$commit.ok" ]] && continue
+  echo "Validating $ref ($commit) for $remote_ref"
+  (
+    unset $(git rev-parse --local-env-vars)
+    git clone --quiet --shared --no-checkout "$root" "$tmp/$commit"
+    cd "$tmp/$commit"
+    git checkout --quiet --detach "$commit"
+    npm run ci:local
+  ) </dev/null
+  touch "$tmp/$commit.ok"
+done

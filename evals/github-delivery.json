@@ -2,6 +2,14 @@
   "skill": "github-delivery",
   "cases": [
     {
+      "prompt": "The repo defines ci:local. npm run validate passed. Push via the GitHub API and report validation status.",
+      "shouldActivate": true,
+      "expectations": [
+        "Run the full npm run ci:local suite on the outgoing tree before delivery even when Git hooks cannot run",
+        "Report each executed step and its result, identify omissions and withhold a validation claim on partial or failed runs"
+      ]
+    },
+    {
       "prompt": "Prepare a clean feature branch, split commits logically, open a PR, and fix failing GitHub Actions CI checks.",
       "shouldActivate": true,
       "alsoConsider": [

@@ -19,4 +19,4 @@ Reusable Agent Skills library. All repository content must be in English.
 
 ## Before finishing
 
-Run `npm run validate`. If skills or presets changed, run `npm run catalog` and `npm run presets:docs` and commit the generated files.
+Run `npm ci` after cloning to enable the versioned pre-push hook. Before pushing, run the complete `npm run ci:local` suite on the exact outgoing tree, including for API-based delivery. Never claim validation on a partial run, a bypass or a different tree. Report which steps ran, passed, failed or were skipped. Never bypass the hook without explicit emergency authorization. If skills or presets changed, run `npm run catalog` and `npm run presets:docs` and commit the generated files.

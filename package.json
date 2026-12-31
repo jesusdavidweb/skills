@@ -17,10 +17,17 @@
     "presets:docs": "node --experimental-strip-types scripts/generate-presets-docs.ts",
     "preset": "node --experimental-strip-types scripts/install-preset.ts",
     "doctor": "node --experimental-strip-types scripts/doctor.ts",
-    "skills:list": "npx --yes skills@latest add . --list"
+    "skills:list": "skills add . --list",
+    "ci:local": "bash scripts/ci-local.sh",
+    "prepare": "bash scripts/prepare-hooks.sh"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "bin": {
     "jedavid-skills-preset": "./bin/skills-preset.mjs"
+  },
+  "devDependencies": {
+    "skills": "1.13.1"
   }
 }

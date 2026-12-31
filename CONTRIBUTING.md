@@ -55,24 +55,24 @@ Avoid vague instructions such as "check security" or "optimize performance" with
 
 ## Development and validation
 
-Requirements: a current Node.js runtime with `npm`/`npx`. Python is only needed for the reference validator used in CI.
-
-Before submitting:
+Use Node.js 22.20+ (CI uses 22), npm, Bash, Git and Python 3.12 with venv and pip. After cloning, run:
 
 ```bash
-npm run validate
-npm run catalog
-git diff --exit-code -- catalog/skills.json
-npx skills add . --list
+npm ci
+npm run ci:local
 ```
+
+The prepare script enables the tracked pre-push hook for this clone. Verify with `git config --local --get core.hooksPath` (expected `.githooks`). If you already manage hooks, chain the tracked hook from your pre-push hook with the original arguments and stdin. Running with lifecycle scripts disabled skips activation. Trust the outgoing code before running it.
+
+The shared suite refreshes node_modules from the lockfile, runs all repository validators and skills-ref in a temporary environment, regenerates the catalog and preset docs, compares them with HEAD, checks CLI discovery and verifies a temporary four-agent installation. Commit generated changes before the final run. Report the individual results. Running only `npm run validate` is partial.
+
+Each pushed commit tip is checked in a temporary clean clone, independent of unstaged edits. Deleting a ref has no tree to check. A failed check blocks the push. In an explicitly authorized emergency only, `git push --no-verify origin HEAD:main` skips local hooks for one push. Record the reason and any missing checks and rerun the complete suite. Hooks cannot enforce API writes or pushes from unconfigured clones. Require the GitHub validate job through branch rules for server-side merge enforcement.
 
 If you modify OpenCode distribution behavior, also run:
 
 ```bash
 npm run catalog:opencode
 ```
-
-CI additionally checks Agent Skills reference validation and installation for Codex, Claude Code, OpenCode, and Antigravity.
 
 ## Portability
 
